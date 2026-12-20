@@ -1,0 +1,34 @@
+.list {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.item {
+  margin: 0;
+}
+
+.item img,
+.item video,
+.item iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #11141f;
+}
+
+.item img {
+  height: auto;
+}
+
+.item video,
+.item iframe {
+  aspect-ratio: 16 / 9;
+}
+
+.item figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}

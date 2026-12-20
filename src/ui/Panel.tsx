@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { entryById } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
+import { MediaList } from './MediaList.tsx'
 import styles from './Panel.module.css'
 
 /** The entry panel. Plain HTML, so screen readers and search engines can read it. */
@@ -41,6 +42,7 @@ export function Panel() {
         <h2 id="panel-title">{entry.title}</h2>
         {entry.subtitle && <p className={styles.subtitle}>{entry.subtitle}</p>}
         <p className={styles.summary}>{entry.summary}</p>
+        <MediaList media={entry.media} />
         {entry.bullets.length > 0 && (
           <ul className={styles.bullets}>
             {entry.bullets.map((b) => (

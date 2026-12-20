@@ -1,5 +1,6 @@
 import { ENTRIES, SECTIONS, SITE } from '../content/portfolio.ts'
 import { linkTo } from './route.ts'
+import { MediaList } from './MediaList.tsx'
 import styles from './QuickView.module.css'
 
 /**
@@ -38,6 +39,7 @@ export function QuickView({ has3d = true }: { has3d?: boolean }) {
                 <h3>{e.title}</h3>
                 {e.subtitle && <p className={styles.subtitle}>{e.subtitle}</p>}
                 <p className={styles.summary}>{e.summary}</p>
+                <MediaList media={e.media} />
                 {e.bullets.length > 0 && (
                   <ul className={styles.bullets}>
                     {e.bullets.map((b) => (

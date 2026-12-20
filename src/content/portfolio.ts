@@ -3,6 +3,16 @@
 
 export type RoomId = 'hallway' | 'workshop' | 'study' | 'office' | 'living'
 
+/**
+ * Something to show in an entry: a picture or diagram, a video file, or a
+ * YouTube video. Put files in public/media/ and refer to them as
+ * '/media/name.ext'.
+ */
+export type Media =
+  | { kind: 'image'; src: string; alt: string; caption?: string }
+  | { kind: 'video'; src: string; poster?: string; caption?: string }
+  | { kind: 'youtube'; id: string; title: string; caption?: string }
+
 export type Entry = {
   id: string
   room: RoomId
@@ -12,6 +22,8 @@ export type Entry = {
   bullets: string[]
   tags: string[]
   links: { label: string; href: string }[]
+  /** Optional pictures, diagrams and videos, shown in order. */
+  media?: Media[]
 }
 
 export const SITE = {
@@ -88,6 +100,14 @@ export const ENTRIES: Entry[] = [
     ],
     tags: ['AI agents', 'PayPal'],
     links: [], // TODO: confirm with Arij (link)
+    media: [
+      {
+        kind: 'image',
+        src: '/media/haggle-flow.svg',
+        alt: 'Diagram: the buyer and the seller each set limits for their own agent. The two agents negotiate. Both people approve the deal, then PayPal settles it.',
+        caption: 'How a deal gets made.',
+      },
+    ],
   },
   {
     id: 'rescue-scout',
@@ -142,6 +162,14 @@ export const ENTRIES: Entry[] = [
     ],
     tags: ['Python', 'Anthropic API', 'Telegram', 'GitHub Actions'],
     links: [], // TODO: confirm with Arij (link)
+    media: [
+      {
+        kind: 'image',
+        src: '/media/briefing-bot-flow.svg',
+        alt: 'Diagram: a GitHub Actions schedule starts the bot every weekday. It pulls market data, the Anthropic API summarises it, and the summary is posted to Telegram.',
+        caption: 'What runs every weekday.',
+      },
+    ],
   },
 
   // Office: work
