@@ -127,3 +127,27 @@ export const Mainframe = () => (
     <Parts items={FRAME_GLOW} glow />
   </>
 )
+
+// Cars: a stack of tyres with a spare wheel leaning on it and a jack beside
+const TYRE = '#1c2030'
+const TYRE_CYL: Part[] = [
+  { p: [-0.08, 0.1, -0.05], s: [0.62, 0.2, 0.62], c: TYRE },
+  { p: [-0.08, 0.31, -0.05], s: [0.62, 0.2, 0.62], c: TYRE },
+  { p: [-0.08, 0.52, -0.05], s: [0.62, 0.2, 0.62], c: TYRE },
+  { p: [-0.08, 0.625, -0.05], s: [0.34, 0.01, 0.34], c: METAL }, // alloy on the top tyre
+  { p: [-0.08, 0.632, -0.05], s: [0.1, 0.01, 0.1], c: DARK },
+  // spare wheel leaning against the stack
+  { p: [0.3, 0.3, 0.05], s: [0.6, 0.18, 0.6], r: [0, 0, 1.2], c: TYRE },
+  { p: [0.385, 0.333, 0.05], s: [0.32, 0.01, 0.32], r: [0, 0, 1.2], c: A },
+]
+const TYRE_BOX: Part[] = [
+  { p: [0.05, 0.06, 0.38], s: [0.4, 0.12, 0.14], c: A }, // jack
+  { p: [0.3, 0.14, 0.38], s: [0.3, 0.03, 0.03], r: [0, 0, 0.5], c: METAL },
+]
+
+export const Tyres = () => (
+  <>
+    <Parts items={TYRE_CYL} shape="cyl" />
+    <Parts items={TYRE_BOX} />
+  </>
+)

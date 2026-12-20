@@ -179,6 +179,23 @@ export const ENTRIES: Entry[] = [
     tags: ['Python', 'XGBoost', 'IBM LinuxONE', 'IBM Granite'],
     links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/ibmz-datathon-2026-' }],
   },
+  {
+    id: 'cars',
+    room: 'workshop',
+    title: 'Cars',
+    // TODO: confirm with Arij. Written from the two car projects on GitHub;
+    // add anything personal (what you drive, what you work on) here.
+    summary: 'Cars are the thread through two of my projects.',
+    bullets: [
+      'ModDIY: an AI assistant for car owners, covering buying, fixing and modifying. 2nd place at the Accelerate ME Hackathon.',
+      'Lumara Auto: a car triage app. Drivers describe a symptom and get a severity rating, likely causes and safe checks they can do themselves.',
+    ],
+    tags: [],
+    links: [
+      { label: 'ModDIY', href: 'https://moddiy.vercel.app' },
+      { label: 'Lumara Auto on GitHub', href: 'https://github.com/ashaz3256/lumara-auto' },
+    ],
+  },
 
   // Study: AI and automation
   {
