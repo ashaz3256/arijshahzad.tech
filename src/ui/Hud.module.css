@@ -4,6 +4,7 @@
   pointer-events: none;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
     max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  color: var(--ink);
 }
 
 .title {
@@ -22,34 +23,67 @@
   opacity: 0.75;
 }
 
+.hud button {
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  background: var(--button);
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hud button:focus-visible {
+  outline: 3px solid var(--button-active);
+  outline-offset: 2px;
+}
+
 .controls {
   position: absolute;
   right: max(12px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 60px);
   display: grid;
-  grid-template-columns: repeat(2, 48px);
+  grid-template-columns: repeat(2, 44px);
   gap: 8px;
   pointer-events: auto;
 }
 
 .controls button {
-  width: 48px;
-  height: 48px;
-  border: 1px solid #26231f22;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background: #fffdf8;
-  color: inherit;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   line-height: 1;
-  cursor: pointer;
-  touch-action: manipulation;
 }
 
 .controls button:active {
-  background: #efe9dc;
+  filter: brightness(0.92);
 }
 
-.controls button:focus-visible {
-  outline: 3px solid #3d7ea6;
-  outline-offset: 2px;
+.rooms {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  justify-content: safe center;
+  padding: 2px max(12px, env(safe-area-inset-left)) 2px max(12px, env(safe-area-inset-right));
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.rooms button {
+  flex: none;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rooms button[aria-current='true'] {
+  background: var(--button-active);
+  border-color: var(--button-active);
+  color: var(--bg);
 }

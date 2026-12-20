@@ -2,17 +2,25 @@ import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useWorld } from '../store.ts'
 import { notePinch } from './input.ts'
+import { ROOMS, lineX, lineZ, type RoomId } from './layout.ts'
 
 const BASE_ANGLE = Math.PI / 4
 const QUARTER = Math.PI / 2
 const DISTANCE = 40 // horizontal distance from the look-at point
 const HEIGHT = 32 // gives a tilt of roughly 39 degrees
-const VIEW_SPAN = 22 // world units that should fit across the screen at zoom 1
+const VIEW_SPAN = 15 // world units that should fit across the screen at zoom 1
 const DAMPING = 8
+const FOCUS_DAMPING = 4
+
+// centre of each room in world units: [x, z]
+const CENTRE = Object.fromEntries(
+  ROOMS.map((r) => [r.id, [lineX(r.x + r.w / 2), lineZ(r.z + r.d / 2)]]),
+) as Record<RoomId, [number, number]>
 
 /**
  * Angled orthographic camera. Rotation snaps to quarter turns and zoom is
- * clamped; both ease toward the values held in the store.
+ * clamped; both ease toward the values held in the store. The camera looks
+ * at the centre of the current room and glides when the room changes.
  * Input handled here: pinch and wheel to zoom. Rotation comes from the HUD
  * buttons and the keyboard.
  */
@@ -20,6 +28,8 @@ export function CameraRig() {
   const gl = useThree((s) => s.gl)
   const angle = useRef(BASE_ANGLE)
   const zoom = useRef(1)
+  const fx = useRef(CENTRE[useWorld.getState().room][0])
+  const fz = useRef(CENTRE[useWorld.getState().room][1])
 
   useEffect(() => {
     const el = gl.domElement
@@ -79,8 +89,17 @@ export function CameraRig() {
     angle.current += (BASE_ANGLE + s.rotStep * QUARTER - angle.current) * k
     zoom.current += (s.zoom - zoom.current) * k
 
-    camera.position.set(Math.sin(angle.current) * DISTANCE, HEIGHT, Math.cos(angle.current) * DISTANCE)
-    camera.lookAt(0, 0, 0)
+    const centre = CENTRE[s.room]
+    const kf = 1 - Math.exp(-Math.min(dt, 0.1) * FOCUS_DAMPING)
+    fx.current += (centre[0] - fx.current) * kf
+    fz.current += (centre[1] - fz.current) * kf
+
+    camera.position.set(
+      fx.current + Math.sin(angle.current) * DISTANCE,
+      HEIGHT,
+      fz.current + Math.cos(angle.current) * DISTANCE,
+    )
+    camera.lookAt(fx.current, 0, fz.current)
 
     const fit = Math.min(size.width, size.height * 1.5) / VIEW_SPAN
     const next = fit * zoom.current

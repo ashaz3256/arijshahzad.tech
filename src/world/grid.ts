@@ -15,6 +15,7 @@ export type Grid = {
 export function buildGrid(furniture: Furniture[], walls: Wall[]): Grid {
   const g: Grid = { blocked: new Uint8Array(N), wallE: new Uint8Array(N), wallS: new Uint8Array(N) }
   for (const f of furniture) {
+    if (f.flat) continue
     for (let z = f.z; z < f.z + f.d; z++) for (let x = f.x; x < f.x + f.w; x++) g.blocked[idx(x, z)] = 1
   }
   for (const w of walls) {

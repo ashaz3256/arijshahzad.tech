@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
 import { useWorld } from '../store.ts'
+import { ROOMS } from '../world/layout.ts'
 import styles from './Hud.module.css'
 
 export function Hud() {
   const rotate = useWorld((s) => s.rotate)
   const zoomBy = useWorld((s) => s.zoomBy)
+  const goToRoom = useWorld((s) => s.goToRoom)
+  const room = useWorld((s) => s.room)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -38,6 +41,18 @@ export function Hud() {
           −
         </button>
       </div>
+      <nav className={styles.rooms} aria-label="Rooms">
+        {ROOMS.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            onClick={() => goToRoom(r.id)}
+            aria-current={room === r.id ? 'true' : undefined}
+          >
+            {r.label}
+          </button>
+        ))}
+      </nav>
     </div>
   )
 }
