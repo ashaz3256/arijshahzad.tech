@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useWorld } from '../store.ts'
+import { notePinch } from './input.ts'
 
 const BASE_ANGLE = Math.PI / 4
 const QUARTER = Math.PI / 2
@@ -33,7 +34,10 @@ export function CameraRig() {
     const onDown = (e: PointerEvent) => {
       if (e.pointerType !== 'touch') return
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
-      if (pointers.size === 2) lastDist = pinchDist()
+      if (pointers.size === 2) {
+        lastDist = pinchDist()
+        notePinch()
+      }
     }
     const onMove = (e: PointerEvent) => {
       const p = pointers.get(e.pointerId)
@@ -42,6 +46,7 @@ export function CameraRig() {
       p.y = e.clientY
       if (pointers.size !== 2) return
       const d = pinchDist()
+      notePinch()
       if (lastDist > 0 && d > 0) zoomBy(d / lastDist)
       lastDist = d
     }
