@@ -99,4 +99,4 @@ The Quick view shows a small picture of each object from the house. They are in 
 
 ## CV
 
-The CV is a page at `/cv` (`public/cv/index.html`) with a button to download `public/cv.pdf`. The two are separate copies of the same text, so change both together. Printing the page gives the same single A4 sheet.
+The CV is a page at `/cv` (`public/cv/index.html`) with a button to download `public/cv.pdf`. The PDF is that page printed, so edit the page and then run `npm run cv` (needs Google Chrome) to remake the PDF. Check it still fits one A4 sheet.
