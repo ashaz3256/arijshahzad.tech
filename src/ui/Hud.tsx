@@ -1,0 +1,43 @@
+import { useEffect } from 'react'
+import { useWorld } from '../store.ts'
+import styles from './Hud.module.css'
+
+export function Hud() {
+  const rotate = useWorld((s) => s.rotate)
+  const zoomBy = useWorld((s) => s.zoomBy)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key === 'q' || e.key === 'Q') rotate(-1)
+      else if (e.key === 'e' || e.key === 'E') rotate(1)
+      else if (e.key === '+' || e.key === '=') zoomBy(1.25)
+      else if (e.key === '-') zoomBy(0.8)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [rotate, zoomBy])
+
+  return (
+    <div className={styles.hud}>
+      <header className={styles.title}>
+        <h1>Arij Shahzad</h1>
+        <p>Computer Science and Mathematics at Manchester. Co-founder of Lumara.</p>
+      </header>
+      <div className={styles.controls} role="group" aria-label="Camera">
+        <button type="button" onClick={() => rotate(-1)} aria-label="Rotate left">
+          ⟲
+        </button>
+        <button type="button" onClick={() => rotate(1)} aria-label="Rotate right">
+          ⟳
+        </button>
+        <button type="button" onClick={() => zoomBy(1.25)} aria-label="Zoom in">
+          +
+        </button>
+        <button type="button" onClick={() => zoomBy(0.8)} aria-label="Zoom out">
+          −
+        </button>
+      </div>
+    </div>
+  )
+}

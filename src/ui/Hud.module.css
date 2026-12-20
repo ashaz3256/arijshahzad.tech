@@ -1,0 +1,55 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.title {
+  max-width: 22rem;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.title p {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.controls {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(2, 48px);
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.controls button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #26231f22;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.controls button:active {
+  background: #efe9dc;
+}
+
+.controls button:focus-visible {
+  outline: 3px solid #3d7ea6;
+  outline-offset: 2px;
+}
