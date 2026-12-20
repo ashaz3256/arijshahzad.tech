@@ -13,7 +13,8 @@ export type Media =
   | { kind: 'video'; src: string; poster?: string; caption?: string }
   | { kind: 'youtube'; id: string; title: string; caption?: string }
 
-export type Section = { heading: string; points: string[] }
+/** A piece of longer detail: a paragraph, a list, or both, with an optional heading. */
+export type Section = { heading?: string; text?: string; points?: string[] }
 
 export type Entry = {
   id: string
@@ -498,7 +499,7 @@ export const ENTRIES: Entry[] = [
     id: 'sky',
     room: 'office',
     title: 'Sky',
-    subtitle: 'Customer Service Advisor, since Jul 2024',
+    subtitle: 'Technical Support Specialist, since Jul 2024',
     summary: 'Customer-facing technical support, now on the Rescue Support team that takes escalated cases.',
     bullets: [
       'Rescue Support, from Aug 2026: escalated cases where customers have called three or four times and their issue was not fixed at first contact.',

@@ -217,3 +217,9 @@
   outline: 3px solid #f1ece2;
   outline-offset: 2px;
 }
+
+.more p {
+  margin: 0.5rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}

@@ -148,3 +148,9 @@
 .detail li + li {
   margin-top: 0.35rem;
 }
+
+.detail p {
+  margin: 0.5rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
