@@ -37,7 +37,7 @@ export const SITE = {
 export const SECTIONS: { room: RoomId; title: string }[] = [
   { room: 'hallway', title: 'About' },
   { room: 'workshop', title: 'Projects' },
-  { room: 'study', title: 'AI and automation' },
+  { room: 'study', title: 'AI, automation and markets' },
   { room: 'office', title: 'Work' },
   { room: 'living', title: 'Education and skills' },
 ]
@@ -53,7 +53,7 @@ export const ENTRIES: Entry[] = [
     bullets: [
       'BSc Computer Science and Mathematics at the University of Manchester, 2025 to 2029.',
       'Co-founder of Lumara, a software agency.',
-      'Each room covers one part of my work: projects, AI and automation, jobs, and education.',
+      'Each room covers one part of my work: projects, AI and markets, jobs, and education.',
     ],
     tags: [],
     links: [],
@@ -140,11 +140,12 @@ export const ENTRIES: Entry[] = [
     subtitle: 'Nebius x NVIDIA Global AI Hackathon, Oct 2026',
     summary: 'RC car that finds a target in a room it has never seen.',
     bullets: [
-      'Searches the room using one camera and a vision model.',
-      'I led the navigation software.',
+      'Searches the room using one camera and an NVIDIA Nemotron vision model.',
+      'I led the navigation software. The model says where the target is in the image, and our code turns that into distance (within 3 cm up to 1.2 m), steering and stopping.',
+      'Cut each decision from about 4 seconds to 1 second. The car found the target in 5 of 5 test runs.',
       'Built in a team of four.',
     ],
-    tags: ['Python', 'Flask', 'OpenCV', 'ESP32'],
+    tags: ['Python', 'Flask', 'OpenCV', 'ESP32', 'NVIDIA Nemotron'],
     links: [
       { label: 'Devpost', href: 'https://devpost.com/software/rescue-scout' },
       { label: 'GitHub', href: 'https://github.com/ashaz3256/Rescue-bot' },
@@ -162,6 +163,21 @@ export const ENTRIES: Entry[] = [
     ],
     tags: ['Data science', 'Bayesian modelling'],
     links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/Oxhack-Submission-Poker-face-coach' }],
+  },
+  {
+    id: 'ibm-z',
+    room: 'workshop',
+    title: 'Debt early-warning model',
+    subtitle: 'IBM Z Datathon 2026, Manchester hub, Oct 2026',
+    summary: 'Model that predicts personal bankruptcy risk, built on IBM LinuxONE in 24 hours.',
+    // bullets two and three are taken from the repo's README
+    bullets: [
+      'I led a team of four.',
+      'An XGBoost model scores each week of a customer\'s bank transactions and predicts the chance they miss rent in the next six weeks.',
+      'IBM Granite, running on the same LinuxONE, turns the score into a short action plan.',
+    ],
+    tags: ['Python', 'XGBoost', 'IBM LinuxONE', 'IBM Granite'],
+    links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/ibmz-datathon-2026-' }],
   },
 
   // Study: AI and automation
@@ -199,6 +215,22 @@ export const ENTRIES: Entry[] = [
     ],
   },
 
+  {
+    id: 'trading',
+    room: 'study',
+    title: 'Trading and markets',
+    subtitle: 'Independent trader, NQ futures, 2025 to present',
+    summary: 'I trade NQ (Nasdaq-100) futures on funded prop-firm accounts using a rules-based approach.',
+    bullets: [
+      'Trade within strict daily and total drawdown limits.',
+      'Follow macro drivers: central bank decisions, CPI and NFP releases, and how they move interest rates, bond yields, currencies, crude oil and equity indices.',
+      'Stress-tested position sizing with Monte Carlo simulation and Gambler\'s Ruin modelling to estimate the risk of breaching drawdown limits.',
+      'Built a suite of Pine Script indicators for market structure and key levels.',
+    ],
+    tags: ['Pine Script', 'TradingView', 'Monte Carlo simulation', 'Python'],
+    links: [],
+  },
+
   // Office: work
   {
     id: 'lumara',
@@ -208,9 +240,9 @@ export const ENTRIES: Entry[] = [
     summary: 'Software agency that takes client sites from first demo to live.',
     bullets: [
       'Clients include a UK handmade mattress brand, a luxury jewellery brand and a short-stay rental business.',
-      'Built the Lumara Web Dev Academy course site.',
+      'Built the Lumara Web Dev Academy course site, and mentor a work-experience student through it.',
     ],
-    tags: ['Web development'],
+    tags: ['JavaScript', 'PHP', 'HTML/CSS', 'Vercel', 'Git'],
     links: [], // TODO: confirm with Arij (link)
   },
   {
@@ -222,9 +254,8 @@ export const ENTRIES: Entry[] = [
     bullets: [
       'General support from Jul 2024.',
       'Rescue Support from Aug 2026.',
-      // TODO: confirm with Arij. The plan says "customers have called three or
-      // four times without a fix"; softened here until the wording is agreed.
-      'Handles escalated cases that earlier calls did not resolve.',
+      'Handles escalated cases where customers have called three or four times and their issue was not fixed at first contact.',
+      'Investigates and resolves these cases, usually within the day and on average within two working days.',
     ],
     tags: ['Customer support'],
     links: [],
@@ -235,7 +266,7 @@ export const ENTRIES: Entry[] = [
     title: 'Future Flow Tuition',
     subtitle: 'Co-founder and tutor, since Sep 2025',
     summary: 'Maths and physics tuition for GCSE and A-level students.',
-    bullets: ['Co-founded the business in Sep 2025.', 'Teaches GCSE and A-level maths and physics.'],
+    bullets: ['Co-founded the business in Sep 2025.', 'Teaches GCSE and A-level maths and physics one to one, to students aged 14 to 18.'],
     tags: ['Teaching', 'Maths', 'Physics'],
     links: [],
   },
@@ -259,12 +290,13 @@ export const ENTRIES: Entry[] = [
     room: 'living',
     title: 'Hackathons',
     subtitle: 'Oct to Dec 2026',
-    summary: 'Four hackathons in three months.',
+    summary: 'Five hackathons in three months.',
     // TODO: confirm with Arij (any results besides ModDIY's 2nd place)
     bullets: [
       'ModDIY: 2nd place, Accelerate ME Hackathon, Manchester, Dec 2026.',
       'Haggle: PayPal AI Hackathon, Nov 2026.',
       'Rescue Scout: Nebius x NVIDIA Global AI Hackathon, Oct 2026.',
+      'Debt early-warning model: IBM Z Datathon, Oct 2026. Led a team of four.',
       'Tilt: OxHack 26, University of Oxford, Oct 2026.',
     ],
     tags: [],
@@ -278,7 +310,7 @@ export const ENTRIES: Entry[] = [
     bullets: [],
     tags: [
       'Python', 'JavaScript', 'PHP', 'HTML/CSS', 'Git', 'GitHub Actions',
-      'Vercel', 'Flask', 'OpenCV', 'Anthropic API', 'Claude Code',
+      'Vercel', 'Flask', 'OpenCV', 'Anthropic API', 'Claude Code', 'Pine Script', 'TradingView',
     ],
     links: [],
   },

@@ -51,3 +51,42 @@ export const WallScreen = () => (
     <Parts items={SCREEN_GLOW} glow />
   </>
 )
+
+// Trading: a desk with two chart monitors. Sits against the east wall, facing the room.
+const TRADE_BOX: Part[] = [
+  { p: [0.05, 0.6, 0], s: [0.75, 0.06, 1.75], c: WOOD },
+  { p: [0.05, 0.3, 0.84], s: [0.7, 0.6, 0.06], c: WOOD_DARK },
+  { p: [0.05, 0.3, -0.84], s: [0.7, 0.6, 0.06], c: WOOD_DARK },
+  { p: [0.2, 0.68, 0.36], s: [0.1, 0.1, 0.16], c: DARK },
+  { p: [0.2, 0.68, -0.36], s: [0.1, 0.1, 0.16], c: DARK },
+  { p: [0.2, 0.95, 0.36], s: [0.04, 0.4, 0.62], c: DARK },
+  { p: [0.2, 0.95, -0.36], s: [0.04, 0.4, 0.62], c: DARK },
+  { p: [-0.12, 0.64, 0], s: [0.16, 0.02, 0.46], c: DARK }, // keyboard
+]
+// candlesticks: [offset along the screen, centre height, body height, rising?]
+const CANDLES: [number, number, number, boolean][] = [
+  [-0.22, 0.88, 0.1, false],
+  [-0.13, 0.9, 0.08, true],
+  [-0.04, 0.95, 0.12, true],
+  [0.05, 0.93, 0.07, false],
+  [0.14, 0.99, 0.13, true],
+  [0.23, 1.04, 0.09, true],
+]
+const TRADE_GLOW: Part[] = [
+  { p: [0.178, 0.95, 0.36], s: [0.005, 0.34, 0.56], c: '#15283a' },
+  { p: [0.178, 0.95, -0.36], s: [0.005, 0.34, 0.56], c: '#15283a' },
+  ...[0.36, -0.36].flatMap((z0) =>
+    CANDLES.map<Part>(([dz, y, h, up]) => ({
+      p: [0.174, y, z0 + dz],
+      s: [0.005, h, 0.05],
+      c: up ? '#8bd17c' : '#ef6f6c',
+    })),
+  ),
+]
+
+export const TradingDesk = () => (
+  <>
+    <Parts items={TRADE_BOX} />
+    <Parts items={TRADE_GLOW} glow />
+  </>
+)

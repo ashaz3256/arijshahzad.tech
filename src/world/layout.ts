@@ -88,9 +88,11 @@ export const FURNITURE: Furniture[] = [
   { id: 'car-ramp', room: 'workshop', x: 4, z: 0, w: 3, d: 2, h: 1.25, entry: 'moddiy' },
   { id: 'robots-table', room: 'workshop', x: 0, z: 4, w: 2, d: 1, h: 1.1, entry: 'haggle' },
   { id: 'card-table', room: 'workshop', x: 6, z: 4, w: 2, d: 2, h: 0.75, entry: 'tilt' },
+  { id: 'mainframe', room: 'workshop', x: 8, z: 0, w: 1, d: 1, h: 1.5, entry: 'ibm-z' },
 
   { id: 'desk-pc', room: 'study', x: 11, z: 0, w: 2, d: 1, h: 1.25, entry: 'claude-workflows' },
   { id: 'wall-screen', room: 'study', x: 14, z: 0, w: 3, d: 1, h: 1.85, entry: 'briefing-bot' },
+  { id: 'trading-desk', room: 'study', x: 17, z: 2, w: 1, d: 2, h: 1.2, entry: 'trading' },
 
   { id: 'laptop', room: 'office', x: 17, z: 8, w: 1, d: 2, h: 0.95, entry: 'lumara' },
   { id: 'headset', room: 'office', x: 15, z: 12, w: 1, d: 1, h: 0.95, entry: 'sky' },

@@ -2,8 +2,8 @@ import type { ComponentType } from 'react'
 import { CoatRack, WelcomeMat } from './hallway.tsx'
 import { Bookshelf, Sofa, Toolbox, TrophyShelf } from './living.tsx'
 import { Headset, Laptop, Whiteboard } from './office.tsx'
-import { DeskPc, WallScreen } from './study.tsx'
-import { CardTable, CarRamp, RcCar, RobotsTable } from './workshop.tsx'
+import { DeskPc, TradingDesk, WallScreen } from './study.tsx'
+import { CardTable, CarRamp, Mainframe, RcCar, RobotsTable } from './workshop.tsx'
 
 /** The model for each furniture id in layout.ts. Anything missing here falls back to a plain box. */
 export const MODELS: Record<string, ComponentType> = {
@@ -13,8 +13,10 @@ export const MODELS: Record<string, ComponentType> = {
   'car-ramp': CarRamp,
   'robots-table': RobotsTable,
   'card-table': CardTable,
+  mainframe: Mainframe,
   'desk-pc': DeskPc,
   'wall-screen': WallScreen,
+  'trading-desk': TradingDesk,
   laptop: Laptop,
   headset: Headset,
   whiteboard: Whiteboard,
