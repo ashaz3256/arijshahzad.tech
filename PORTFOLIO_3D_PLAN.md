@@ -1,70 +1,93 @@
-# 3D Portfolio World: build plan
+# 3D Portfolio World: plan and build record
 
-Plan for Claude Code. Read the whole file before writing any code. Build milestone by milestone, stop at the end of each one and show me the result.
+This started as the build plan for the site. It has been updated to describe what was actually built, so it can be used as the reference for future changes. Where the build differs from the first plan, the difference is noted.
 
-## 1. What we are building
+Live site: https://arijshahzad.tech. Repo: https://github.com/ashaz3256/arijshahzad.tech.
+
+## 1. What it is
 
 Arij Shahzad's portfolio as a small 3D house you look into from above, life-sim style. A little character stands in the house. The visitor clicks or taps the floor to walk the character around, and clicks objects to open a panel about a project, job or skill.
 
 It has to work for a recruiter who gives it 30 seconds on a phone. So:
 
 - The 3D world is the main experience.
-- A plain 2D "Quick view" page with the same content is always one tap away.
+- A plain 2D "Quick view" page with the same content is always one tap away, at `/quick`.
 - Nothing important is hidden behind exploring.
 
 ### Rules
 
 - Original look only. Life-sim *style* is fine. Do not copy any existing game's characters, icons, UI, fonts, names or sounds.
-- No home address or phone number anywhere on the site.
-- All text content lives in one data file, so I can edit it without touching 3D code.
+- No home address or phone number anywhere on the site. A-level grades are also left off.
+- All text content lives in one data file, so it can be edited without touching 3D code.
 
 ## 2. Stack
 
-- Vite + React + TypeScript
-- three.js through `@react-three/fiber` and `@react-three/drei`
+- Vite 8 + React 19 + TypeScript
+- three.js through `@react-three/fiber`, with `@react-three/drei` used only for the floating HTML labels
 - `zustand` for state
 - Plain CSS modules for the UI (no UI framework)
-- Deploy on Vercel
+- Hosted on Vercel. Pushing to `main` on GitHub deploys to production.
 
-Install the latest stable versions and check the current docs for each library before using its API. Do not rely on remembered API shapes.
+No physics engine. No backend. No login. No router library: the two pages are handled by a few lines in `src/ui/route.ts`.
 
-No physics engine. No backend. No login.
+When adding a library or upgrading, check its current docs before using its API. Do not rely on remembered API shapes.
 
 ## 3. The world
 
-One house, cut-away walls, viewed from an angled camera (about 45 degrees, orthographic or low-FOV perspective). The visitor can rotate the camera in 90 degree steps and zoom a little.
+One house on an 18 by 13 tile grid, viewed from an angled orthographic camera (about 39 degrees of tilt). The visitor can rotate the camera in 90 degree steps and zoom between 0.5x and 2.2x. The camera looks at the room the character is in, or heading to, and glides when that changes.
 
-Movement is on a tile grid with A* pathfinding. Furniture tiles are blocked.
+Walls are cut away: inner walls and the two outer walls nearest the camera are low stubs, and the two far outer walls stand at full height. They swap when the camera rotates.
 
-| Room | What it stands for | Clickable objects |
+Movement is on the tile grid with A* pathfinding in eight directions, at four tiles a second. Furniture blocks whole tiles. Walls sit on the lines between tiles, and the gaps in them are the doorways. Diagonal steps are only allowed when both ways round the corner are open.
+
+| Room | What it stands for | Clickable objects (entry) |
 |---|---|---|
 | Hallway (spawn) | Intro | Welcome mat (who I am), coat rack (contact links) |
-| Workshop / garage | Projects | RC car (Rescue Scout), car on a ramp (ModDIY), two robots at a table (Haggle), card table (Tilt) |
-| Study | AI and automation | Desk PC (Claude Code agent workflows), wall screen with charts (Pre-market Briefing Bot) |
-| Office | Work | Laptop with site mockups (Lumara), headset (Sky Rescue Support), whiteboard (Future Flow Tuition) |
-| Living room | Education and skills | Bookshelf (University of Manchester, A-levels), trophy shelf (hackathon results), toolbox (skills) |
+| Workshop | Projects | RC car (Rescue Scout), car on a ramp (ModDIY), two robots at a table (Haggle), card table (Tilt), mainframe cabinet (IBM Z Datathon), tyre stack (cars) |
+| Study | AI, automation and markets | Desk PC (Claude Code agent workflows), wall screen with a bar chart (Pre-market Briefing Bot), two-monitor trading desk (trading and markets) |
+| Office | Work | Laptop with a site mockup (Lumara), headset (Sky), whiteboard (Future Flow Tuition) |
+| Living room | Education and skills | Bookshelf (education), trophy cabinet (hackathons), toolbox (skills) |
 
-Build every object from simple low-poly primitives first (boxes, cylinders, rounded shapes, flat colours). Swapping in real models comes later and must not change any logic.
+That is 17 clickable objects, plus a sofa that is not clickable. The first plan had 14 and asked whether trading and cars should get their own; both now do, and the IBM Z Datathon was added from the CV.
+
+The hallway sits in the middle of the bottom row, between the living room and the office. The workshop and study are along the top. Six two-tile doorways join the rooms, and a gap in the hallway's outer wall stands for the front door.
+
+Every object is a low-poly model made of boxes and cylinders in flat colours. Each model is a list of parts drawn as one to three instanced meshes. Swapping a model changes no logic: clicks are taken by an invisible hit box sized from the object's footprint.
+
+### Look
+
+The "Dusk" look: dark navy background, muted floors in a different colour per room, bright furniture in one accent colour per room, and a rounded figure in a yellow jumper. All colours are in `src/world/theme.ts`. A lighter "Warm paper" look with a blocky figure was tried at M3 and dropped.
 
 ### Interaction
 
-1. Hover or focus an object: outline plus a small floating label.
-2. Click or tap it: the character walks to the tile next to it, turns to face it, and a panel slides in.
-3. Panel shows: title, one-line summary, 2 to 4 bullets, tech tags, links. Close with X, Escape or tapping outside.
-4. Click the floor: the character walks there.
+1. Hover or focus an object: a bright frame on the floor round it, plus a small floating label. On phones, which have no hover, labels show for every object in the current room.
+2. Click or tap it: the character takes the shortest route to a free tile beside it, turns to face it, and a panel opens.
+3. The panel shows: title, subtitle, one-line summary, any pictures or videos, bullets, tech tags, links. Close with X, Escape or tapping outside. On narrow screens it is a bottom sheet.
+4. Click the floor: the character walks there. A ring marks the destination. Taps on furniture, or on a tile that cannot be reached, do nothing.
+
+Each object has a small spinning marker above it until it has been visited.
+
+The first plan called for an outline on hover. The floor frame replaced it because a box outline does not fit shaped models.
 
 ### UI around the canvas
 
 - Top left: name and one-line tagline.
-- Top right: "Quick view" button and CV download button.
+- Top right: "Quick view" button, "CV" download button, and the "Visited 3 of 17" counter. No other game mechanics.
 - Bottom: a row of room buttons that move the camera and character to that room.
-- A "visited 3 of 12" counter. No other game mechanics in version 1.
+- Bottom right: rotate and zoom buttons. Pinch and mouse wheel also zoom; `Q`/`E` rotate and `+`/`-` zoom on a keyboard.
+
+On first load the camera starts pulled back and turned, then settles on the hallway in about two seconds.
 
 ## 4. Content
 
-Create `src/content/portfolio.ts` exporting typed data. Every object in the world reads from it by `id`. The Quick view page renders the same data as a normal scrolling page.
+`src/content/portfolio.ts` exports typed data. Every object in the world reads from it by `id`. The Quick view page renders the same data as a normal scrolling page, grouped under the headings in `SECTIONS`.
 
 ```ts
+type Media =
+  | { kind: 'image'; src: string; alt: string; caption?: string }
+  | { kind: 'video'; src: string; poster?: string; caption?: string }
+  | { kind: 'youtube'; id: string; title: string; caption?: string };
+
 type Entry = {
   id: string;
   room: 'hallway' | 'workshop' | 'study' | 'office' | 'living';
@@ -74,36 +97,27 @@ type Entry = {
   bullets: string[];
   tags: string[];
   links: { label: string; href: string }[];
+  media?: Media[];     // pictures, diagrams and videos, shown in order
 };
 ```
 
-Seed it with the entries below. Mark anything you are unsure of with `// TODO: confirm with Arij` instead of inventing detail.
+`media` was added after the first plan so each entry can show what the thing actually is. Files go in `public/media/`.
 
-**Intro**
-- Arij Shahzad. Computer Science and Mathematics student at the University of Manchester (2025 to 2029). Co-founder of Lumara, a software agency.
-- Contact: marijshahzad567@gmail.com, linkedin.com/in/arij-shahzad-b6bbb5283, github.com/ashaz3256
+The entries, by room:
 
-**Projects**
-- ModDIY. 2nd place, Accelerate ME Hackathon, Manchester, Dec 2026. Team of three. AI assistant for car owners: Buy (trust check on used-car listings), Fix (fault diagnosis and repair help), Mod (modification planning). Did the pitch and the write-up. `// TODO: stack, link`
-- Haggle. PayPal AI Hackathon, Nov 2026. Two AI agents negotiate a deal for a buyer and seller inside limits each person sets. Both people approve before PayPal settles. `// TODO: confirm submitted, link`
-- Rescue Scout. Nebius x NVIDIA Global AI Hackathon, Oct 2026. Team of four. RC car that finds a target in a room it has never seen, using one camera and a vision model. Led the navigation software. Python, Flask, OpenCV, ESP32. Link: devpost.com/software/rescue-scout
-- Tilt. OxHack 26, University of Oxford, Oct 2026. Party game where AI players judge whether you are lying. Built the data science, including a per-player Bayesian model.
-- Pre-market Briefing Bot. 2026. Python bot that pulls market data, summarises it with the Anthropic API and posts to Telegram every weekday, on a GitHub Actions schedule.
-- Claude Code agent workflows. 2026. Reusable delegation setup for Roblox game development: one model plans, others build. `// TODO: confirm wording`
+- **Hallway:** `intro`, `contact`
+- **Workshop:** `moddiy`, `haggle`, `rescue-scout`, `tilt`, `ibm-z`, `cars`
+- **Study:** `claude-workflows`, `briefing-bot`, `trading`
+- **Office:** `lumara`, `sky`, `future-flow`
+- **Living room:** `education`, `hackathons`, `skills`
 
-**Work**
-- Lumara, co-founder. Client sites from first demo to live. Clients include a UK handmade mattress brand, a luxury jewellery brand and a short-stay rental business. Built the Lumara Web Dev Academy course site.
-- Sky, Customer Service Advisor. General support from Jul 2024, Rescue Support from Aug 2026. Handles escalated cases where customers have called three or four times without a fix.
-- Future Flow Tuition, co-founder and tutor, since Sep 2025. GCSE and A-level maths and physics.
+The text came from the first plan, the CV, and the READMEs of the public GitHub repos. The content file is the source of truth for wording; this file does not repeat it.
 
-**Education**
-- University of Manchester, BSc Computer Science and Mathematics with Integrated Foundation Year. Foundation Year average 74% (First-class equivalent).
-- Dixons Sixth Form, 2020 to 2022. A-levels: Mathematics, Chemistry, Physics.
+Media in place so far: the ModDIY launch video (played from `moddiy.vercel.app`), two Haggle screenshots (loaded from the `haggle` repo on GitHub), and two diagrams drawn for this site (Haggle's deal flow and the Briefing Bot's weekday pipeline).
 
-**Skills**
-- Python, JavaScript, PHP, HTML/CSS, Git, GitHub Actions, Vercel, Flask, OpenCV, Anthropic API, Claude Code.
+Anything unconfirmed is marked `// TODO: confirm with Arij` in the content file instead of being invented. See section 9 for the list.
 
-Put the CV PDF at `public/cv.pdf`. I will supply the file.
+The CV is at `public/cv.pdf`. The CV buttons only appear when that file exists at build time.
 
 ## 5. Project structure
 
@@ -111,61 +125,85 @@ Put the CV PDF at `public/cv.pdf`. I will supply the file.
 src/
   content/portfolio.ts      all text
   world/
-    grid.ts                 tile map, blocked tiles, A* pathfinding
     layout.ts               rooms, walls, object positions (data, not JSX)
-    World.tsx               canvas, lights, camera rig
-    Room.tsx                floor and cut-away walls
+    grid.ts                 tile map, blocked tiles, A* pathfinding
+    World.tsx               canvas, lights, scene
+    CameraRig.tsx           camera rotation, zoom, room follow, intro move
+    Room.tsx                floors and cut-away walls
     Character.tsx           the walking figure
-    Interactable.tsx        hover, outline, label, click
-    objects/                one small component per object
+    Interactable.tsx        hit box, highlight, label, marker, click
+    input.ts                pinch guard and reduced-motion flag
+    theme.ts                colours
+    objects/                models: Parts.tsx (the instanced-parts helper), one file per room, index.ts (id to model)
   ui/
+    Hud.tsx                 name, room buttons, camera buttons, counter
     Panel.tsx               entry panel
-    Hud.tsx                 name, room buttons, counter
+    MediaList.tsx           pictures and videos, shared by the panel and Quick view
     QuickView.tsx           plain 2D version
-  store.ts                  zustand: character position, path, open entry, visited
+    Loading.tsx             loading screen
+    ErrorBoundary.tsx       falls back to Quick view if 3D crashes
+    route.ts                "/" and "/quick"
+  store.ts                  zustand: camera, character position, path, open entry, visited
+  prerender.tsx             Quick view and loading screen as HTML strings
   App.tsx
+scripts/prerender.mjs       writes that HTML into the built pages
+public/                     cv.pdf, og.png, favicon, robots.txt, sitemap.xml, media/
+vercel.json                 redirects www to the bare domain
 ```
 
-Keep world layout as data in `layout.ts`. Adding an object should mean one entry in `portfolio.ts`, one in `layout.ts`, and one small mesh component.
+World layout stays as data in `layout.ts`. Adding an object means one entry in `portfolio.ts`, one line in `layout.ts`, and one model in `objects/` registered in `objects/index.ts`.
+
+The build runs in two steps: `vite build`, then a second small build of `prerender.tsx` whose output `scripts/prerender.mjs` uses to write the Quick view into `dist/index.html` and `dist/quick/index.html`. This is what makes the content readable without JavaScript.
 
 ## 6. Milestones
 
-Stop after each one.
+All six are done and deployed.
 
-**M1. Skeleton.** Vite app running. Canvas with one floor, lighting, the angled camera, rotate and zoom. Deployed to Vercel.
-Done when: the page loads on a phone and the camera controls work by touch.
+**M1. Skeleton.** Vite app, one floor, lighting, the angled camera, rotate and zoom, deployed to Vercel.
 
-**M2. Walking.** Tile grid, blocked tiles, A*. Click or tap the floor and the character walks there smoothly and faces the way it moves.
-Done when: the character never walks through a wall or furniture, and unreachable taps do nothing.
+**M2. Walking.** Tile grid, blocked tiles, A*. The character walks to a tapped tile and faces the way it moves. Checked by running every start and goal pair on the grid.
 
-**M3. The house.** All five rooms, cut-away walls, doorways, placeholder furniture, room buttons.
-Done when: every room is reachable on foot and by its button.
+**M3. The house.** All five rooms, cut-away walls, doorways, placeholder furniture, room buttons. Two looks were offered; Dusk was chosen.
 
-**M4. Interaction.** Interactable objects, hover outline and label, walk-to-then-open, panel wired to `portfolio.ts`, visited counter.
-Done when: all 12 or so entries open from the world with correct content.
+**M4. Interaction.** Clickable objects, hover highlight and label, walk-to-then-open, panel wired to `portfolio.ts`, visited counter, keyboard route through every object.
 
-**M5. Quick view and fallbacks.** 2D page from the same data, CV download, a loading screen, a WebGL-not-supported fallback that shows Quick view, and `prefers-reduced-motion` support.
-Done when: the site is fully usable with 3D switched off.
+**M5. Quick view and fallbacks.** The `/quick` page from the same data, CV download, loading screen, a fallback to Quick view when WebGL is missing or 3D crashes, and `prefers-reduced-motion` support.
 
-**M6. Polish.** Better object models, soft shadows, idle animation, a short intro camera move, page title, description and a share image.
-Done when: the checks in section 7 pass.
+**M6. Polish.** Low-poly models, soft shadows, idle animation, the intro camera move, page title, description, share image, favicon, `robots.txt` and sitemap.
+
+Added after the milestones: media in entries, the CV, the trading, IBM Z Datathon and cars entries with their objects, the custom domain with `www` redirected to it, and the GitHub repo with automatic deploys.
 
 ## 7. Quality bar
 
-- First load under 3 seconds on a mid-range phone on 4G. Lazy-load the 3D bundle behind the loading screen.
-- 50+ fps on a mid-range phone. Cap device pixel ratio at 2. Use instancing for repeated meshes. No per-frame allocations in the render loop.
-- Works by touch, mouse and keyboard. Tab moves between objects, Enter opens, Escape closes.
-- Panels and Quick view are real HTML, so the text is readable by screen readers and search engines.
-- Works in current Chrome, Safari, Firefox and Edge, on phone and desktop.
-- No console errors.
+| Target | Status |
+|---|---|
+| First load under 3 seconds on a mid-range phone on 4G; 3D bundle lazy-loaded behind the loading screen | The 3D code is a separate chunk, preloaded alongside the page. Lab test on a simulated slow connection: first paint 0.8 s, largest paint 3.2 s for the house and 1.9 s for Quick view. Not measured on a real phone. |
+| 50+ fps on a mid-range phone; device pixel ratio capped at 2; instancing for repeated meshes; no per-frame allocations | Pixel ratio cap, instancing and allocation-free frame loops are in place. 60 fps on a desktop. Not measured on a phone, though it has been used on one without complaint. |
+| Works by touch, mouse and keyboard; Tab moves between objects, Enter opens, Escape closes | Done. |
+| Panels and Quick view are real HTML, readable by screen readers and search engines | Done. Lab accessibility score 100 on both pages. |
+| Current Chrome, Safari, Firefox and Edge, on phone and desktop | Only Chrome has been tested. |
+| No console errors | None. One deprecation warning comes from inside `@react-three/fiber`. |
+
+With reduced motion on, the camera and walls jump instead of gliding, markers stop spinning, the walking hop and idle animation are off, and the panel does not slide. The character still walks.
 
 ## 8. Not in version 1
 
-Character needs or stats, building or furnishing rooms, multiple floors, sound, multiplayer, a CMS, analytics. Design the code so needs and a build mode could be added later, but do not build them.
+Character needs or stats, building or furnishing rooms, multiple floors, sound, multiplayer, a CMS, analytics. The code is laid out so needs and a build mode could be added later, but they are not built.
 
-## 9. Ask me before you decide
+## 9. Decisions made, and what is still open
 
-- The site name and domain.
-- Colour palette and the character's look. Propose two options with screenshots at M3.
-- Whether trading and cars get their own objects.
-- Any `// TODO` in the content.
+Decided:
+
+- **Site name and domain:** "Arij Shahzad" at `arijshahzad.tech`.
+- **Look:** Dusk palette with the rounded figure.
+- **Trading and cars:** both have their own objects.
+- **Sky wording:** matches the CV.
+
+Still open:
+
+- **Content TODOs** in `src/content/portfolio.ts`: the ModDIY tags, whether Haggle was submitted, the Claude Code workflows wording, links for the Briefing Bot and Lumara, any hackathon results besides ModDIY's 2nd place, and something personal for the cars entry.
+- **CV:** the PDF predates ModDIY and does not mention it.
+- **Videos** for Rescue Scout, Haggle and Tilt, if any exist.
+- **Linked media:** the ModDIY video and Haggle screenshots are loaded from other sites. Copying them into `public/media/` would stop them breaking if those move.
+- **Browser testing** beyond Chrome, Safari on iPhone first.
+- **Tap to enlarge** for pictures in the panel, if diagrams feel small on a phone.

@@ -89,4 +89,4 @@ Pushing to `main` deploys to production on Vercel. Pushing any other branch buil
 
 ## Background
 
-[`PORTFOLIO_3D_PLAN.md`](PORTFOLIO_3D_PLAN.md) is the original build plan, kept for reference. The site has moved on from it in places.
+[`PORTFOLIO_3D_PLAN.md`](PORTFOLIO_3D_PLAN.md) started as the build plan and is kept up to date as a record of what was built, the decisions made, and what is still open.
