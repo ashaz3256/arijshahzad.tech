@@ -152,36 +152,30 @@ export const ENTRIES: Entry[] = [
     room: 'workshop',
     title: 'Haggle',
     subtitle: 'Submitted to the PayPal AI Hackathon, Nov 2026',
-    summary: 'Two AI agents negotiate a deal for a buyer and a seller, and no money moves until both people approve.',
-    bullets: [
-      'Each person sets private limits, and their agent negotiates inside them.',
-      'The server checks every move, so an agent cannot talk itself into a bad deal.',
-      'Both people approve the deal before PayPal settles it.',
-    ],
-    // the sections below are taken from the repo's README
+    // Arij's own wording, from his LinkedIn post; "How it stays safe" is from the repo's README
+    summary: 'Would you let an AI negotiate for you? Your AI haggles with the seller\'s AI, live, while you watch.',
+    bullets: [],
     sections: [
       {
-        heading: 'How it works',
-        points: [
-          'The buyer sets a maximum budget and a deadline. The seller sets a floor price and an earliest delivery date.',
-          'Neither agent ever sees the other side\'s limits.',
-          'The agents negotiate price, timeline and what is delivered, and you watch it happen live.',
-        ],
+        text: 'You set the most you\'ll pay and it can\'t go over. Nothing gets paid until both people approve. Then PayPal does the rest.',
       },
       {
-        heading: 'Guardrails',
+        text: 'Two AIs talking to each other sounds a bit mad, and honestly it was. But it was a really unique thing to build, and we learned a lot about the PayPal sandbox along the way. Three of us built it.',
+      },
+      {
+        heading: 'How it stays safe',
         points: [
-          'Each move is checked on the server against that person\'s limits. A move outside them is rejected, logged, and the agent has to try again.',
-          'Two rejected moves and the agent is made to walk away.',
-          'The payment step refuses to create a PayPal order unless the deal is agreed and both people have approved it.',
+          'Neither AI ever sees the other side\'s limits.',
+          'The server checks every offer against your limits. If an AI goes outside them the offer is thrown out and it has to try again. Twice, and it has to walk away.',
+          'PayPal is never asked for money unless the deal is agreed and both people have approved it.',
         ],
       },
       {
         heading: 'What works',
         points: [
-          'The full PayPal sandbox flow, tested end to end on 11 Nov 2026: both approvals, order created, buyer pays, payment captured.',
-          'A dashboard of every negotiation: asking price, budget, agreed price, number of rounds and blocked moves.',
-          'For physical items, both agents are given live UK retail prices and quote them while negotiating.',
+          'The whole PayPal sandbox flow, start to finish: both approve, the order is made, the buyer pays, the payment goes through.',
+          'A dashboard of every negotiation, with the asking price, the budget, what was agreed and how many offers got blocked.',
+          'For physical items, both AIs get live UK shop prices and use them in the haggling.',
         ],
       },
     ],
@@ -213,46 +207,50 @@ export const ENTRIES: Entry[] = [
     room: 'workshop',
     title: 'Rescue Scout',
     subtitle: 'Nebius x NVIDIA Global AI Hackathon, Oct 2026',
-    summary: 'RC car that finds a target in a room it has never seen, with no map. I led the navigation software.',
+    // Arij's own wording, from his LinkedIn post, plus the figures on his CV
+    summary:
+      'A cheap scout robot you send into a building before firefighters go in, to find people and report where they are.',
     bullets: [
-      'Searches the room using one camera and an NVIDIA Nemotron vision model.',
-      'Cut each decision from about 4 seconds to 1 second.',
-      'The car found the target in 5 of 5 test runs.',
-      'Built in a team of four.',
+      'A toy RC car with one FPV camera and a £5 ultrasonic sensor. There\'s no LiDAR and no map.',
+      'I led the navigation software.',
+      'It found the casualty in 5 of 5 final test runs.',
     ],
-    // "The problem", "How it works" and the benchmark and cost figures are taken from the repo's README
     sections: [
       {
-        heading: 'The problem',
-        points: [
-          'Firefighters often have to search unsafe rooms before they know what is inside.',
-          'Robots that go in first exist, but they are expensive and need a person to drive them. Rescue Scout is a cheap first look that drives itself.',
-        ],
+        text: 'We found the hackathon late, so the hardware, firmware, AI pipeline and live testing all came together in under 10 days.',
       },
       {
         heading: 'How it works',
         points: [
-          'There is no map. The car keeps a written log of what it saw and did, and a planning model reads the log to choose where to search next.',
-          'It stops, thinks, then makes one short move, so it never drives blind.',
-          'When the target is out of view, the car stays still and pans its camera before it moves.',
+          'NVIDIA Nemotron 3.5 Super VL reads the camera and picks each move.',
+          'Nemotron Lightning plans the search: survey the room, turn around, head for open doors.',
+          'A ground-plane calibration turns the single camera into a distance sensor, accurate to about 3 cm within 1.2 m.',
         ],
       },
       {
         heading: 'My part',
         points: [
-          'I led the navigation software.',
-          'The model says where the target is in the image. Our code turns that into distance (within 3 cm up to 1.2 m), steers towards it and stops the car.',
-          'Shorter prompts, smaller images and switching off the model\'s reasoning step took each decision from about 4 seconds to 1.',
+          'The navigation: the model says where the target is in the picture, and our code works out how far away it is, steers and stops the car.',
+          'I got each decision down from about 4 seconds to 1 by using shorter prompts and smaller images.',
           'Safety code stops the car within 45 cm of an obstacle, or if the control link drops.',
         ],
       },
       {
         heading: 'Results',
         points: [
-          'Found the target in 5 of 5 test runs.',
-          'We tested four vision models on the same photos and picked the most accurate one.',
-          'The prototype cost about £470 in parts, and each search costs 1p to 2p in AI calls.',
+          '100% find rate (5/5) in our final in-room test runs.',
+          'Found the casualty even when it started facing the wrong way.',
+          'Left the room through an open door and spotted the target in the hallway.',
+          'There\'s still room to improve, especially when the search goes beyond the starting room.',
         ],
+      },
+      {
+        heading: 'What we learned',
+        text: 'Nemotron read the live camera feed really well. The hard part of physical AI was rarely the model. It was the steering trim, the cheap ESC and the Bluetooth link.',
+      },
+      {
+        heading: 'What\'s next',
+        text: 'Making it faster and more efficient, handling rougher terrain, and moving the system onto a drone, which can get through a building far more easily than a car.',
       },
     ],
     tags: ['Python', 'Flask', 'OpenCV', 'ESP32', 'NVIDIA Nemotron'],
@@ -266,37 +264,45 @@ export const ENTRIES: Entry[] = [
     room: 'workshop',
     title: 'Tilt',
     subtitle: 'OxHack 26, University of Oxford, Oct 2026',
-    summary: 'Party game where AI players judge whether you are lying. I built the data science behind it.',
+    // Arij's own wording, from his two LinkedIn posts about OxHack
+    summary:
+      'Mafia on a video call against five AI players, with a live lie detector that reads your face, voice and words.',
     bullets: [
-      'Mafia on a video call with five AI players. You never type, you just talk.',
-      'A model learns how each player gives themselves away, and the AI players reason about it with Bayes\' rule.',
-      'Built in a team of two.',
+      'Two of us built it in 25 hours at OxHack.',
+      'The AI players only trust the lie detector once it has proven itself on you.',
+      'The part I\'m proudest of is the data behind it.',
     ],
-    // the sections below are taken from the repo's README
     sections: [
       {
-        heading: 'How it works',
-        points: [
-          'While you answer, the game reads your face, your voice, your words and your pulse, all from the webcam and microphone.',
-          'A short warm-up sets your own baseline, and each later answer is scored against it.',
-        ],
+        text: 'We were going for Hudson River Trading\'s "Best Use of Data for Predictions and Decision Making" prize, and Major League Hacking\'s "Best Use of ElevenLabs".',
       },
       {
-        heading: 'My part',
-        points: [
-          'The data science, the AI players\' reasoning and their voices.',
-          'A Bayesian model for each player. It starts from published research on how people behave when lying, then shifts towards how that player actually behaves.',
-          'Each AI player holds a probability that you are the mafia and updates it as evidence comes in.',
-        ],
+        heading: 'Trained on real people',
+        text: 'Our face model was trained on a published deception dataset and tested only on people it had never seen (172 of them): AUC 0.568 (95% CI 0.525 to 0.608). Modest, and we report it as modest. The dataset also had three undocumented problems we had to fix first: mislabelled columns, sideways faces, and face tracking failing on 59% of frames.',
       },
       {
-        heading: 'Results, reported as they are',
-        points: [
-          'On 172 people the face model had never seen, it beat chance by a modest margin (AUC 0.568, p = 0.005). We reported it as modest.',
-          'In simulated games with clear tells, the mafia was voted out 94% of the time with the detector and 9% without.',
-          'An early version made the AI players frame innocent people with no tells. I fixed it: 21% with the detector, the same as without.',
-          'A placebo test caught the detector learning a player\'s role instead of their tells. I fixed the leak and added a test that fails if it comes back.',
-        ],
+        heading: 'Placebo test',
+        text: 'We simulated players with zero tells. Our first AI players still voted out innocent people 42% of the time, against 11% for a version that ignored the lie detector. They were finding signal in noise.',
+      },
+      {
+        heading: 'A hidden leak',
+        text: 'The same test showed the detector was learning the player\'s role mid-game instead of their tells. It now only learns once a game ends, and a test fails if the leak ever returns.',
+      },
+      {
+        heading: 'A Bayesian town',
+        text: 'Each AI player holds a probability that each person is the mafia, trusts the lie detector only as far as it has proven itself on you, and votes to maximise the chance the mafia is eliminated.',
+      },
+      {
+        heading: 'Result',
+        text: 'Against a player with no tells, 21% vs 21%, so no more framing innocents. With clear tells, the mafia is caught 94% of the time vs 9% without the detector.',
+      },
+      {
+        heading: 'The biggest lesson',
+        text: 'The most valuable test is the one designed to prove you wrong.',
+      },
+      {
+        heading: 'The voices',
+        text: 'A game like this lives or dies on whether the AI players feel real. We designed a unique voice for each character in ElevenLabs. It follows delivery cues, so the narrator whispers when night falls, players get sarcastic when they don\'t buy your answer, and someone gasps when a body is found.',
       },
     ],
     tags: ['Python', 'Data science', 'Bayesian modelling'],
@@ -307,44 +313,31 @@ export const ENTRIES: Entry[] = [
     room: 'workshop',
     title: 'Debt early-warning model',
     subtitle: 'IBM Z Datathon 2026, Manchester hub, Oct 2026',
-    summary: 'Model that spots people heading into problem debt weeks before they miss rent. I led a team of four, and we built it in 24 hours.',
-    bullets: [
-      'An XGBoost model scores each week of a customer\'s bank transactions and predicts the chance they miss rent in the next six weeks.',
-      'IBM Granite turns the score into a short action plan.',
-      'Everything runs on one IBM LinuxONE machine, so customer data never leaves the bank.',
-    ],
-    // the sections below are taken from the repo's README
+    // Arij's own wording, from his LinkedIn post about the datathon
+    summary: '24 hours, 4 people, 1 mainframe. An early-warning system for problem debt, built at the IBM Z Datathon. I led the team.',
+    bullets: [],
     sections: [
       {
-        heading: 'The problem',
-        points: [
-          'Help with problem debt usually arrives after rent has already been missed.',
-          'The warning signs show up in bank transactions weeks earlier: a drop in income, more overdraft use, payday loans, bounced bills.',
-        ],
+        text: 'The theme was "Real-Time AI for Critical Decisions". We chose a problem that quietly affects a lot of people: problem debt that ends in eviction.',
       },
       {
-        heading: 'How it works',
+        text: 'The warning signs (a falling balance, payday loans, bounced bills) often show up in bank data weeks before someone misses rent, but help usually only comes once they\'re already behind.',
+      },
+      {
+        heading: 'What we built',
         points: [
-          'The score becomes a plain level: Steady, Stretched, Under pressure or At risk. An alert fires after two weeks at Under pressure or above.',
-          'The app shows the main reasons behind a score and re-scores "what if" changes, such as cutting non-essential spending.',
-          'The language model writes the action plan: priority bills first, no suggestion to borrow more, and pointers to free help.',
-          'Every reply is checked for banned phrases such as "new loan". If one appears, a safe template is used and the app says so.',
+          'An XGBoost model scores each customer\'s risk every week and explains why they\'ve been flagged.',
+          '"What-if" scenarios show which changes would bring the risk down.',
+          'IBM Granite, an LLM running locally, writes a supportive action plan, with safety rules so it never pushes more borrowing and always points to free help.',
         ],
       },
       {
         heading: 'Results',
-        points: [
-          'Tested on 1,000 synthetic customers the model had never seen.',
-          'ROC AUC of 0.95.',
-          '98.6% of the people who went on to miss rent were warned first, a median of 11 weeks ahead.',
-          '37% of alerts were false alarms. That is the trade-off for catching nearly everyone early, so a support team would review alerts before contacting anyone.',
-        ],
+        text: 'On 1,000 customers the model had never seen, it warned 98.6% of people before they missed rent, with a median of 11 weeks\' notice. The customers were synthetic. 37% of alerts were false alarms, which is the price of catching nearly everyone early.',
       },
       {
-        heading: 'The hard part',
-        points: [
-          'LinuxONE stores numbers in the opposite byte order to a laptop. To run the language model on it, we had to build the model runner for that machine and convert the model.',
-        ],
+        heading: 'Why a mainframe',
+        text: 'Everything runs on IBM LinuxONE, so sensitive financial data never leaves the machine. Getting the LLM to run on it was the hard part, because the machine stores numbers the opposite way round to a laptop.',
       },
     ],
     tags: ['Python', 'XGBoost', 'IBM LinuxONE', 'IBM Granite'],
