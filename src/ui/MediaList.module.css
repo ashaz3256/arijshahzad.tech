@@ -18,8 +18,16 @@
   background: #11141f;
 }
 
+/* A fixed shape, so the page does not jump as pictures load. Tall screenshots
+   show their top; tapping one opens it whole. */
 .item img {
-  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.item img[src$='.svg'] {
+  object-fit: contain;
 }
 
 .item video,

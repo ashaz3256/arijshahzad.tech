@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { entryById } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
 import { MediaList } from './MediaList.tsx'
+import { Sections } from './Sections.tsx'
 import styles from './Panel.module.css'
 
 /** The entry panel. Plain HTML, so screen readers and search engines can read it. */
@@ -50,6 +51,9 @@ export function Panel() {
             ))}
           </ul>
         )}
+        <div className={styles.detail}>
+          <Sections sections={entry.sections} />
+        </div>
         {entry.tags.length > 0 && (
           <ul className={styles.tags} aria-label="Tech">
             {entry.tags.map((t) => (

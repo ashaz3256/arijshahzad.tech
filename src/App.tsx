@@ -5,6 +5,7 @@ import { Hud } from './ui/Hud.tsx'
 import { Loading } from './ui/Loading.tsx'
 import { Panel } from './ui/Panel.tsx'
 import { QuickView } from './ui/QuickView.tsx'
+import { Welcome } from './ui/Welcome.tsx'
 import { isQuick, usePath } from './ui/route.ts'
 import { theme } from './world/theme.ts'
 
@@ -47,6 +48,7 @@ export default function App() {
       <Suspense fallback={<Loading />}>
         <World />
         <Hud />
+        <Welcome />
         <Panel />
       </Suspense>
     </ErrorBoundary>

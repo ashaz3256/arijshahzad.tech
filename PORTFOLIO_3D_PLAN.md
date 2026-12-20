@@ -8,11 +8,13 @@ Live site: https://arijshahzad.tech. Repo: https://github.com/ashaz3256/arijshah
 
 Arij Shahzad's portfolio as a small 3D house you look into from above, life-sim style. A little character stands in the house. The visitor clicks or taps the floor to walk the character around, and clicks objects to open a panel about a project, job or skill.
 
-It has to work for a recruiter who gives it 30 seconds on a phone. So:
+It is made for hiring and recruiting teams, and has to work for one who gives it 30 seconds on a phone. So:
 
 - The 3D world is the main experience.
 - A plain 2D "Quick view" page with the same content is always one tap away, at `/quick`.
 - Nothing important is hidden behind exploring.
+- The Quick view opens with a two-sentence pitch, the CV and contact buttons, and six "at a glance" facts that jump to their entries.
+- A welcome card, shown once per visit in the house, offers the one-page version and the CV straight away.
 
 ### Rules
 
@@ -98,10 +100,13 @@ type Entry = {
   tags: string[];
   links: { label: string; href: string }[];
   media?: Media[];     // pictures, diagrams and videos, shown in order
+  sections?: { heading: string; points: string[] }[];  // longer detail
 };
 ```
 
 `media` was added after the first plan so each entry can show what the thing actually is. Files go in `public/media/`.
+
+`sections` holds the longer detail under headings such as "How it works", "My part" and "Results". The panel shows it in full; the Quick view keeps it folded under "More detail" so the page stays quick to scan. The same file also exports `SITE` (tagline, pitch, welcome text, and an optional `lookingFor` line) and `HIGHLIGHTS` (the at-a-glance facts).
 
 The entries, by room:
 
@@ -111,7 +116,7 @@ The entries, by room:
 - **Office:** `lumara`, `sky`, `future-flow`
 - **Living room:** `education`, `hackathons`, `skills`
 
-The text came from the first plan, the CV, and the READMEs of the public GitHub repos. The content file is the source of truth for wording; this file does not repeat it.
+The text came from the first plan, the CVs, what Arij has said, and the READMEs of the GitHub repos. Detail taken from a README is marked with a comment in the content file. The content file is the source of truth for wording; this file does not repeat it.
 
 Media in place so far, all in `public/media/`: the ModDIY launch video, two Haggle screenshots, and two diagrams drawn for this site (Haggle's deal flow and the Briefing Bot's weekday pipeline). Tapping a picture enlarges it.
 
@@ -140,6 +145,8 @@ src/
     Panel.tsx               entry panel
     MediaList.tsx           pictures and videos, shared by the panel and Quick view
     QuickView.tsx           plain 2D version
+    Sections.tsx            the longer detail of an entry
+    Welcome.tsx             once-per-visit card offering the one-page version
     Loading.tsx             loading screen
     ErrorBoundary.tsx       falls back to Quick view if 3D crashes
     route.ts                "/" and "/quick"
@@ -201,7 +208,7 @@ Decided:
 
 Still open:
 
-- **Content TODOs** in `src/content/portfolio.ts`: a link for the Briefing Bot, and any hackathon results besides ModDIY's 2nd place.
+- **Content TODOs** in `src/content/portfolio.ts`: the `lookingFor` line (roles wanted and availability), specifics for the Claude Code workflows entry, the trading journal bullet, a link for the Briefing Bot, and any hackathon results besides ModDIY's 2nd place.
 - **CV:** the published PDF predates ModDIY. A newer CV exists but includes A-level grades, so it is not published yet.
 - **Videos** for Rescue Scout, Haggle and Tilt, if any exist.
 - **Browser testing** beyond Chrome, Safari on iPhone first.

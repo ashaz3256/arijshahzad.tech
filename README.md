@@ -37,6 +37,8 @@ Add `?no3d` to the address to see the fallback used when 3D is unavailable.
 
 All the text is in [`src/content/portfolio.ts`](src/content/portfolio.ts). Edit an entry there and both the house panels and the Quick view update. Nothing in the 3D code needs to change.
 
+An entry can carry longer detail in `sections`, each a heading with a list of points. `SITE` holds the tagline, the pitch and an optional `lookingFor` line, and `HIGHLIGHTS` holds the facts shown at the top of the Quick view.
+
 To show a picture, diagram or video in an entry, put the file in `public/media/` and add it to that entry:
 
 ```ts
