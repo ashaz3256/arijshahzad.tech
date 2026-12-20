@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useWorld } from '../store.ts'
-import { notePinch } from './input.ts'
+import { REDUCED_MOTION, notePinch } from './input.ts'
 import { ROOMS, lineX, lineZ, type RoomId } from './layout.ts'
 
 const BASE_ANGLE = Math.PI / 4
@@ -85,12 +85,13 @@ export function CameraRig() {
 
   useFrame(({ camera, size }, dt) => {
     const s = useWorld.getState()
-    const k = 1 - Math.exp(-Math.min(dt, 0.1) * DAMPING)
+    // with reduced motion the camera jumps instead of gliding
+    const k = REDUCED_MOTION ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * DAMPING)
     angle.current += (BASE_ANGLE + s.rotStep * QUARTER - angle.current) * k
     zoom.current += (s.zoom - zoom.current) * k
 
     const centre = CENTRE[s.room]
-    const kf = 1 - Math.exp(-Math.min(dt, 0.1) * FOCUS_DAMPING)
+    const kf = REDUCED_MOTION ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * FOCUS_DAMPING)
     fx.current += (centre[0] - fx.current) * kf
     fz.current += (centre[1] - fz.current) * kf
 

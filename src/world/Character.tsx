@@ -2,7 +2,8 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
 import { useWorld } from '../store.ts'
-import { SPAWN, tileX, tileZ } from './layout.ts'
+import { REDUCED_MOTION } from './input.ts'
+import { tileX, tileZ } from './layout.ts'
 import { theme } from './theme.ts'
 
 const SPEED = 4 // tiles per second
@@ -62,13 +63,15 @@ export function Character() {
 
     // small hop while walking, settling when still
     stride.current = moved ? stride.current + dt * 14 : 0
-    const hop = moved ? Math.abs(Math.sin(stride.current)) * 0.08 : 0
+    const hop = moved && !REDUCED_MOTION ? Math.abs(Math.sin(stride.current)) * 0.08 : 0
     b.position.y += (hop - b.position.y) * Math.min(1, dt * 20)
   })
 
   const c = theme.character
+  // start where the store says, so coming back from Quick view keeps your place
+  const start = useWorld.getState().charTile
   return (
-    <group ref={root} position={[tileX(SPAWN.x), 0, tileZ(SPAWN.z)]}>
+    <group ref={root} position={[tileX(start.x), 0, tileZ(start.z)]}>
       <group ref={body}>
         <mesh position={[0, 0.16, 0]} castShadow>
           <cylinderGeometry args={[0.17, 0.2, 0.32, 12]} />

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { ENTRIES, SITE } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
 import { ROOMS } from '../world/layout.ts'
+import { linkTo } from './route.ts'
 import styles from './Hud.module.css'
 
 export function Hud() {
@@ -32,9 +33,19 @@ export function Hud() {
         <h1>{SITE.name}</h1>
         <p>{SITE.tagline}</p>
       </header>
-      <p className={styles.counter} aria-live="polite">
-        Visited {visited} of {ENTRIES.length}
-      </p>
+      <div className={styles.top}>
+        <a href="/quick" onClick={linkTo('/quick')}>
+          Quick view
+        </a>
+        {__HAS_CV__ && (
+          <a href="/cv.pdf" download>
+            CV
+          </a>
+        )}
+        <p className={styles.counter} aria-live="polite">
+          Visited {visited} of {ENTRIES.length}
+        </p>
+      </div>
       <ul className={styles.objects} aria-label="Things in the house">
         {ENTRIES.map((e) => (
           <li key={e.id}>

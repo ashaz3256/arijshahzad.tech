@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import type { Mesh } from 'three'
 import { useWorld } from '../store.ts'
-import { pinchedRecently } from './input.ts'
+import { REDUCED_MOTION, pinchedRecently } from './input.ts'
 import { GRID_D, GRID_W, lineX, lineZ, type Room, type Wall } from './layout.ts'
 import { theme } from './theme.ts'
 
@@ -64,7 +64,7 @@ export function WallBox({ wall }: { wall: Wall }) {
     const step = ((useWorld.getState().rotStep % 4) + 4) % 4
     const near = NEAR[step]
     const target = side === 'inner' || side === near[0] || side === near[1] ? WALL_CUT : WALL_FULL
-    const h = m.scale.y + (target - m.scale.y) * (1 - Math.exp(-Math.min(dt, 0.1) * 10))
+    const h = REDUCED_MOTION ? target : m.scale.y + (target - m.scale.y) * (1 - Math.exp(-Math.min(dt, 0.1) * 10))
     m.scale.y = h
     m.position.y = h / 2
   })

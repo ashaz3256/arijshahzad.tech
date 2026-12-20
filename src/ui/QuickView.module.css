@@ -1,0 +1,139 @@
+/* The page scrolls inside this box, because the 3D view locks body scrolling. */
+.page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #1d2233;
+  color: #f1ece2;
+  -webkit-overflow-scrolling: touch;
+}
+
+.inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.2rem 4rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.header > p {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  opacity: 0.8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 1.2rem;
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.primary {
+  background: #f2a65a;
+  color: #1d2233;
+}
+
+.secondary {
+  border: 1px solid #f1ece255;
+  color: inherit;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.section {
+  margin-top: 2.4rem;
+}
+
+.section h2 {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f2a65a;
+}
+
+.card {
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background: #2b3350;
+}
+
+.card + .card {
+  margin-top: 0.8rem;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f2a65a;
+}
+
+.summary {
+  margin: 0.6rem 0 0;
+  line-height: 1.45;
+}
+
+.bullets {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.tags,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #f1ece24d;
+  font-size: 0.78rem;
+}
+
+.links a {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #f2a65a;
+  color: #1d2233;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page a:focus-visible {
+  outline: 3px solid #f1ece2;
+  outline-offset: 2px;
+}

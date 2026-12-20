@@ -17,7 +17,18 @@ export type Entry = {
 export const SITE = {
   name: 'Arij Shahzad',
   tagline: 'Computer Science and Mathematics at Manchester. Co-founder of Lumara.',
+  description:
+    'Portfolio of Arij Shahzad: Computer Science and Mathematics student at the University of Manchester, hackathon builder and co-founder of Lumara.',
 }
+
+/** Headings used by the Quick view page, in the order they appear. */
+export const SECTIONS: { room: RoomId; title: string }[] = [
+  { room: 'hallway', title: 'About' },
+  { room: 'workshop', title: 'Projects' },
+  { room: 'study', title: 'AI and automation' },
+  { room: 'office', title: 'Work' },
+  { room: 'living', title: 'Education and skills' },
+]
 
 export const ENTRIES: Entry[] = [
   // Hallway: intro

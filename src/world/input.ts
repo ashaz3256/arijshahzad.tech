@@ -6,3 +6,7 @@ export const notePinch = () => {
 }
 
 export const pinchedRecently = () => performance.now() - lastPinch < 350
+
+/** True when the visitor has asked their device for less motion. */
+export const REDUCED_MOTION =
+  typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches

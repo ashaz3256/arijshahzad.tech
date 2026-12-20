@@ -4,7 +4,7 @@ import { Html } from '@react-three/drei'
 import { BackSide, type Mesh } from 'three'
 import { entryById } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
-import { pinchedRecently } from './input.ts'
+import { REDUCED_MOTION, pinchedRecently } from './input.ts'
 import { tileX, tileZ, type Furniture } from './layout.ts'
 import { theme } from './theme.ts'
 import styles from './Interactable.module.css'
@@ -30,7 +30,7 @@ export function Interactable({ f, children }: { f: Furniture; children?: ReactNo
 
   useFrame(({ clock }) => {
     const m = marker.current
-    if (!m) return
+    if (!m || REDUCED_MOTION) return
     m.position.y = h + 0.45 + Math.sin(clock.elapsedTime * 2 + f.x) * 0.06
     m.rotation.y = clock.elapsedTime
   })

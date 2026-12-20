@@ -8,7 +8,7 @@
 }
 
 .title {
-  max-width: 22rem;
+  max-width: min(22rem, calc(100% - 9rem));
 }
 
 .title h1 {
@@ -88,16 +88,44 @@
   color: var(--bg);
 }
 
-.counter {
+.top {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));
   right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 11rem;
+  pointer-events: auto;
+}
+
+.top a {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.top a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.counter {
+  flex-basis: 100%;
   margin: 0;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--button);
-  font-size: 0.8rem;
+  text-align: right;
+  font-size: 0.78rem;
   font-weight: 600;
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 /* Keyboard and screen-reader route to every object. Hidden until focused. */
