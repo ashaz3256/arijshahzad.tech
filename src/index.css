@@ -14,8 +14,8 @@ body,
 body {
   overflow: hidden;
   overscroll-behavior: none;
-  background: var(--bg, #e9e4da);
-  color: var(--ink, #26231f);
+  background: var(--bg, #1d2233);
+  color: var(--ink, #f1ece2);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }

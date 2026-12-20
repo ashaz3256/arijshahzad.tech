@@ -1,6 +1,7 @@
 import { Canvas, type ThreeEvent } from '@react-three/fiber'
 import { useWorld } from '../store.ts'
 import { CameraRig } from './CameraRig.tsx'
+import { Interactable } from './Interactable.tsx'
 import { Character } from './Character.tsx'
 import { FURNITURE, GRID_D, GRID_W, ROOMS, WALLS, tileX, tileZ, type Furniture } from './layout.ts'
 import { RoomFloor, WallBox } from './Room.tsx'
@@ -8,18 +9,17 @@ import { theme } from './theme.ts'
 
 const block = (e: ThreeEvent<MouseEvent>) => e.stopPropagation()
 
-/** Placeholder box for a piece of furniture. Real models replace these in M6. */
+/** Placeholder box for furniture that is not clickable. */
 function FurnitureBox({ f }: { f: Furniture }) {
   return (
     <mesh
       position={[tileX(f.x) + (f.w - 1) / 2, f.h / 2 + 0.001, tileZ(f.z) + (f.d - 1) / 2]}
-      castShadow={!f.flat}
+      castShadow
       receiveShadow
-      onClick={f.flat ? undefined : block}
-      raycast={f.flat ? () => null : undefined}
+      onClick={block}
     >
       <boxGeometry args={[f.w - 0.16, f.h, f.d - 0.16]} />
-      <meshStandardMaterial color={theme.furniture[f.room]} />
+      <meshStandardMaterial color={theme.plain} />
     </mesh>
   )
 }
@@ -31,7 +31,7 @@ function GoalMarker() {
   return (
     <mesh position={[tileX(goal.x), 0.08, tileZ(goal.z)]} rotation-x={-Math.PI / 2}>
       <ringGeometry args={[0.26, 0.36, 24]} />
-      <meshBasicMaterial color={theme.marker} transparent opacity={0.85} />
+      <meshBasicMaterial color={theme.accent} transparent opacity={0.85} />
     </mesh>
   )
 }
@@ -67,9 +67,7 @@ export default function World() {
       {WALLS.map((w, i) => (
         <WallBox key={i} wall={w} />
       ))}
-      {FURNITURE.map((f) => (
-        <FurnitureBox key={f.id} f={f} />
-      ))}
+      {FURNITURE.map((f) => (f.entry ? <Interactable key={f.id} f={f} /> : <FurnitureBox key={f.id} f={f} />))}
       <GoalMarker />
       <Character />
       <CameraRig />

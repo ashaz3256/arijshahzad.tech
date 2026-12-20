@@ -1,4 +1,4 @@
-import { FURNITURE, GRID_D, GRID_W, WALLS, type Furniture, type Tile, type Wall } from './layout.ts'
+import { FURNITURE, GRID_D, GRID_W, WALLS, roomAt, type Furniture, type Tile, type Wall } from './layout.ts'
 
 const N = GRID_W * GRID_D
 const idx = (x: number, z: number) => z * GRID_W + x
@@ -116,4 +116,26 @@ export function findPath(g: Grid, start: Tile, goal: Tile): Tile[] | null {
   const path: Tile[] = []
   for (let n = t; n !== -1; n = from[n]) path.push({ x: n % GRID_W, z: Math.floor(n / GRID_W) })
   return path.reverse()
+}
+
+/**
+ * Tiles the character can stand on to use a piece of furniture: the tile
+ * itself for flat things, otherwise the free tiles touching its sides in
+ * the same room.
+ */
+export function standTiles(g: Grid, f: Furniture): Tile[] {
+  if (f.flat) return [{ x: f.x, z: f.z }]
+  const out: Tile[] = []
+  const add = (x: number, z: number) => {
+    if (isWalkable(g, x, z) && roomAt({ x, z }) === f.room) out.push({ x, z })
+  }
+  for (let x = f.x; x < f.x + f.w; x++) {
+    add(x, f.z - 1)
+    add(x, f.z + f.d)
+  }
+  for (let z = f.z; z < f.z + f.d; z++) {
+    add(f.x - 1, z)
+    add(f.x + f.w, z)
+  }
+  return out
 }

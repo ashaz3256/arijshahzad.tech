@@ -1,0 +1,221 @@
+// All the text on the site lives here. Edit this file to change what the
+// panels and the Quick view say; nothing in the 3D code needs to change.
+
+export type RoomId = 'hallway' | 'workshop' | 'study' | 'office' | 'living'
+
+export type Entry = {
+  id: string
+  room: RoomId
+  title: string
+  subtitle?: string // role, event or date
+  summary: string // one line
+  bullets: string[]
+  tags: string[]
+  links: { label: string; href: string }[]
+}
+
+export const SITE = {
+  name: 'Arij Shahzad',
+  tagline: 'Computer Science and Mathematics at Manchester. Co-founder of Lumara.',
+}
+
+export const ENTRIES: Entry[] = [
+  // Hallway: intro
+  {
+    id: 'intro',
+    room: 'hallway',
+    title: 'Arij Shahzad',
+    subtitle: 'Computer Science and Mathematics, University of Manchester',
+    summary: 'Student, hackathon builder and co-founder of Lumara, a software agency.',
+    bullets: [
+      'BSc Computer Science and Mathematics at the University of Manchester, 2025 to 2029.',
+      'Co-founder of Lumara, a software agency.',
+      'Each room covers one part of my work: projects, AI and automation, jobs, and education.',
+    ],
+    tags: [],
+    links: [],
+  },
+  {
+    id: 'contact',
+    room: 'hallway',
+    title: 'Contact',
+    summary: 'The quickest ways to reach me.',
+    bullets: [],
+    tags: [],
+    links: [
+      { label: 'Email', href: 'mailto:marijshahzad567@gmail.com' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arij-shahzad-b6bbb5283' },
+      { label: 'GitHub', href: 'https://github.com/ashaz3256' },
+    ],
+  },
+
+  // Workshop: projects
+  {
+    id: 'moddiy',
+    room: 'workshop',
+    title: 'ModDIY',
+    subtitle: '2nd place, Accelerate ME Hackathon, Manchester, Dec 2026',
+    summary: 'AI assistant for car owners.',
+    bullets: [
+      'Buy: a trust check on used-car listings.',
+      'Fix: fault diagnosis and repair help.',
+      'Mod: modification planning.',
+      'Built in a team of three. I did the pitch and the write-up.',
+    ],
+    tags: [], // TODO: confirm with Arij (stack)
+    links: [], // TODO: confirm with Arij (link)
+  },
+  {
+    id: 'haggle',
+    room: 'workshop',
+    title: 'Haggle',
+    subtitle: 'PayPal AI Hackathon, Nov 2026', // TODO: confirm with Arij (was it submitted?)
+    summary: 'Two AI agents negotiate a deal for a buyer and a seller.',
+    bullets: [
+      'Each person sets limits, and their agent negotiates inside them.',
+      'Both people approve the deal before PayPal settles it.',
+    ],
+    tags: ['AI agents', 'PayPal'],
+    links: [], // TODO: confirm with Arij (link)
+  },
+  {
+    id: 'rescue-scout',
+    room: 'workshop',
+    title: 'Rescue Scout',
+    subtitle: 'Nebius x NVIDIA Global AI Hackathon, Oct 2026',
+    summary: 'RC car that finds a target in a room it has never seen.',
+    bullets: [
+      'Searches the room using one camera and a vision model.',
+      'I led the navigation software.',
+      'Built in a team of four.',
+    ],
+    tags: ['Python', 'Flask', 'OpenCV', 'ESP32'],
+    links: [{ label: 'Devpost', href: 'https://devpost.com/software/rescue-scout' }],
+  },
+  {
+    id: 'tilt',
+    room: 'workshop',
+    title: 'Tilt',
+    subtitle: 'OxHack 26, University of Oxford, Oct 2026',
+    summary: 'Party game where AI players judge whether you are lying.',
+    bullets: [
+      'I built the data science behind the game.',
+      'That included a Bayesian model for each player.',
+    ],
+    tags: ['Data science', 'Bayesian modelling'],
+    links: [], // TODO: confirm with Arij (link)
+  },
+
+  // Study: AI and automation
+  {
+    id: 'claude-workflows',
+    room: 'study',
+    title: 'Claude Code agent workflows',
+    subtitle: '2026',
+    // TODO: confirm with Arij (wording of this entry)
+    summary: 'Reusable delegation setup for Roblox game development.',
+    bullets: ['One model plans the work and others build it.'],
+    tags: ['Claude Code', 'Roblox'],
+    links: [],
+  },
+  {
+    id: 'briefing-bot',
+    room: 'study',
+    title: 'Pre-market Briefing Bot',
+    subtitle: '2026',
+    summary: 'Python bot that posts a market briefing to Telegram every weekday.',
+    bullets: [
+      'Pulls market data and summarises it with the Anthropic API.',
+      'Posts the summary to Telegram.',
+      'Runs on a GitHub Actions schedule.',
+    ],
+    tags: ['Python', 'Anthropic API', 'Telegram', 'GitHub Actions'],
+    links: [], // TODO: confirm with Arij (link)
+  },
+
+  // Office: work
+  {
+    id: 'lumara',
+    room: 'office',
+    title: 'Lumara',
+    subtitle: 'Co-founder',
+    summary: 'Software agency that takes client sites from first demo to live.',
+    bullets: [
+      'Clients include a UK handmade mattress brand, a luxury jewellery brand and a short-stay rental business.',
+      'Built the Lumara Web Dev Academy course site.',
+    ],
+    tags: ['Web development'],
+    links: [], // TODO: confirm with Arij (link)
+  },
+  {
+    id: 'sky',
+    room: 'office',
+    title: 'Sky',
+    subtitle: 'Customer Service Advisor, since Jul 2024',
+    summary: 'Customer support, now on the Rescue Support team.',
+    bullets: [
+      'General support from Jul 2024.',
+      'Rescue Support from Aug 2026.',
+      // TODO: confirm with Arij. The plan says "customers have called three or
+      // four times without a fix"; softened here until the wording is agreed.
+      'Handles escalated cases that earlier calls did not resolve.',
+    ],
+    tags: ['Customer support'],
+    links: [],
+  },
+  {
+    id: 'future-flow',
+    room: 'office',
+    title: 'Future Flow Tuition',
+    subtitle: 'Co-founder and tutor, since Sep 2025',
+    summary: 'Maths and physics tuition for GCSE and A-level students.',
+    bullets: ['Co-founded the business in Sep 2025.', 'Teaches GCSE and A-level maths and physics.'],
+    tags: ['Teaching', 'Maths', 'Physics'],
+    links: [],
+  },
+
+  // Living room: education and skills
+  {
+    id: 'education',
+    room: 'living',
+    title: 'Education',
+    summary: 'University of Manchester, and A-levels at Dixons Sixth Form.',
+    bullets: [
+      'University of Manchester, 2025 to 2029: BSc Computer Science and Mathematics with Integrated Foundation Year.',
+      'Foundation Year average 74% (First-class equivalent).',
+      'Dixons Sixth Form, 2020 to 2022: A-levels in Mathematics, Chemistry and Physics.',
+    ],
+    tags: [],
+    links: [],
+  },
+  {
+    id: 'hackathons',
+    room: 'living',
+    title: 'Hackathons',
+    subtitle: 'Oct to Dec 2026',
+    summary: 'Four hackathons in three months.',
+    // TODO: confirm with Arij (any results besides ModDIY's 2nd place)
+    bullets: [
+      'ModDIY: 2nd place, Accelerate ME Hackathon, Manchester, Dec 2026.',
+      'Haggle: PayPal AI Hackathon, Nov 2026.',
+      'Rescue Scout: Nebius x NVIDIA Global AI Hackathon, Oct 2026.',
+      'Tilt: OxHack 26, University of Oxford, Oct 2026.',
+    ],
+    tags: [],
+    links: [],
+  },
+  {
+    id: 'skills',
+    room: 'living',
+    title: 'Skills',
+    summary: 'Languages and tools I work with.',
+    bullets: [],
+    tags: [
+      'Python', 'JavaScript', 'PHP', 'HTML/CSS', 'Git', 'GitHub Actions',
+      'Vercel', 'Flask', 'OpenCV', 'Anthropic API', 'Claude Code',
+    ],
+    links: [],
+  },
+]
+
+export const entryById = (id: string) => ENTRIES.find((e) => e.id === id)

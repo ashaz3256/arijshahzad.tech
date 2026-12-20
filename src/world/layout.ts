@@ -7,7 +7,9 @@ export const GRID_D = 13
 
 export type Tile = { x: number; z: number }
 
-export type RoomId = 'hallway' | 'workshop' | 'study' | 'office' | 'living'
+import type { RoomId } from '../content/portfolio.ts'
+
+export type { RoomId }
 
 export type Room = {
   id: RoomId
@@ -31,6 +33,8 @@ export type Furniture = {
   h: number // height in world units
   /** Flat things like a mat can be walked over. */
   flat?: boolean
+  /** Id of the entry in content/portfolio.ts that this object opens. */
+  entry?: string
 }
 
 /**
@@ -74,26 +78,26 @@ export const WALLS: Wall[] = [
   { x: 12, z: 11, len: 2, dir: 'z' },
 ]
 
-// Placeholder boxes. Ids match the entries that M4 wires up.
+// Placeholder boxes. `entry` links an object to its text in content/portfolio.ts.
 export const FURNITURE: Furniture[] = [
-  { id: 'welcome-mat', room: 'hallway', x: 9, z: 11, w: 1, d: 1, h: 0.05, flat: true },
-  { id: 'coat-rack', room: 'hallway', x: 11, z: 12, w: 1, d: 1, h: 1.7 },
+  { id: 'welcome-mat', room: 'hallway', x: 9, z: 11, w: 1, d: 1, h: 0.05, flat: true, entry: 'intro' },
+  { id: 'coat-rack', room: 'hallway', x: 11, z: 12, w: 1, d: 1, h: 1.7, entry: 'contact' },
 
-  { id: 'rc-car', room: 'workshop', x: 1, z: 1, w: 1, d: 1, h: 0.4 },
-  { id: 'car-ramp', room: 'workshop', x: 4, z: 0, w: 3, d: 2, h: 1.1 },
-  { id: 'robots-table', room: 'workshop', x: 0, z: 4, w: 2, d: 1, h: 0.9 },
-  { id: 'card-table', room: 'workshop', x: 6, z: 4, w: 2, d: 2, h: 0.8 },
+  { id: 'rc-car', room: 'workshop', x: 1, z: 1, w: 1, d: 1, h: 0.4, entry: 'rescue-scout' },
+  { id: 'car-ramp', room: 'workshop', x: 4, z: 0, w: 3, d: 2, h: 1.1, entry: 'moddiy' },
+  { id: 'robots-table', room: 'workshop', x: 0, z: 4, w: 2, d: 1, h: 0.9, entry: 'haggle' },
+  { id: 'card-table', room: 'workshop', x: 6, z: 4, w: 2, d: 2, h: 0.8, entry: 'tilt' },
 
-  { id: 'desk-pc', room: 'study', x: 11, z: 0, w: 2, d: 1, h: 1 },
-  { id: 'wall-screen', room: 'study', x: 14, z: 0, w: 3, d: 1, h: 1.8 },
+  { id: 'desk-pc', room: 'study', x: 11, z: 0, w: 2, d: 1, h: 1, entry: 'claude-workflows' },
+  { id: 'wall-screen', room: 'study', x: 14, z: 0, w: 3, d: 1, h: 1.8, entry: 'briefing-bot' },
 
-  { id: 'laptop', room: 'office', x: 17, z: 8, w: 1, d: 2, h: 0.9 },
-  { id: 'headset', room: 'office', x: 15, z: 12, w: 1, d: 1, h: 0.8 },
-  { id: 'whiteboard', room: 'office', x: 12, z: 12, w: 2, d: 1, h: 1.6 },
+  { id: 'laptop', room: 'office', x: 17, z: 8, w: 1, d: 2, h: 0.9, entry: 'lumara' },
+  { id: 'headset', room: 'office', x: 15, z: 12, w: 1, d: 1, h: 0.8, entry: 'sky' },
+  { id: 'whiteboard', room: 'office', x: 12, z: 12, w: 2, d: 1, h: 1.6, entry: 'future-flow' },
 
-  { id: 'bookshelf', room: 'living', x: 0, z: 8, w: 1, d: 2, h: 1.8 },
-  { id: 'trophy-shelf', room: 'living', x: 0, z: 11, w: 1, d: 1, h: 1.3 },
-  { id: 'toolbox', room: 'living', x: 3, z: 12, w: 1, d: 1, h: 0.5 },
+  { id: 'bookshelf', room: 'living', x: 0, z: 8, w: 1, d: 2, h: 1.8, entry: 'education' },
+  { id: 'trophy-shelf', room: 'living', x: 0, z: 11, w: 1, d: 1, h: 1.3, entry: 'hackathons' },
+  { id: 'toolbox', room: 'living', x: 3, z: 12, w: 1, d: 1, h: 0.5, entry: 'skills' },
   { id: 'sofa', room: 'living', x: 2, z: 10, w: 2, d: 1, h: 0.7 },
 ]
 

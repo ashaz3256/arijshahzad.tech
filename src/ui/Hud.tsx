@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ENTRIES, SITE } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
 import { ROOMS } from '../world/layout.ts'
 import styles from './Hud.module.css'
@@ -8,10 +9,14 @@ export function Hud() {
   const zoomBy = useWorld((s) => s.zoomBy)
   const goToRoom = useWorld((s) => s.goToRoom)
   const room = useWorld((s) => s.room)
+  const interact = useWorld((s) => s.interact)
+  const setHovered = useWorld((s) => s.setHovered)
+  const visited = useWorld((s) => s.visited.length)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (useWorld.getState().openEntry) return
       if (e.key === 'q' || e.key === 'Q') rotate(-1)
       else if (e.key === 'e' || e.key === 'E') rotate(1)
       else if (e.key === '+' || e.key === '=') zoomBy(1.25)
@@ -24,9 +29,26 @@ export function Hud() {
   return (
     <div className={styles.hud}>
       <header className={styles.title}>
-        <h1>Arij Shahzad</h1>
-        <p>Computer Science and Mathematics at Manchester. Co-founder of Lumara.</p>
+        <h1>{SITE.name}</h1>
+        <p>{SITE.tagline}</p>
       </header>
+      <p className={styles.counter} aria-live="polite">
+        Visited {visited} of {ENTRIES.length}
+      </p>
+      <ul className={styles.objects} aria-label="Things in the house">
+        {ENTRIES.map((e) => (
+          <li key={e.id}>
+            <button
+              type="button"
+              onFocus={() => setHovered(e.id)}
+              onBlur={() => setHovered(null)}
+              onClick={() => interact(e.id)}
+            >
+              Open: {e.title}
+            </button>
+          </li>
+        ))}
+      </ul>
       <div className={styles.controls} role="group" aria-label="Camera">
         <button type="button" onClick={() => rotate(-1)} aria-label="Rotate left">
           ⟲
