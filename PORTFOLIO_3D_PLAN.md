@@ -201,7 +201,7 @@ Decided:
 
 Still open:
 
-- **Content TODOs** in `src/content/portfolio.ts`: the ModDIY tags, whether Haggle was submitted, links for the Briefing Bot and Lumara, and any hackathon results besides ModDIY's 2nd place.
+- **Content TODOs** in `src/content/portfolio.ts`: the ModDIY tags, a link for the Briefing Bot, and any hackathon results besides ModDIY's 2nd place.
 - **CV:** the published PDF predates ModDIY. A newer CV exists but includes A-level grades, so it is not published yet.
 - **Videos** for Rescue Scout, Haggle and Tilt, if any exist.
 - **Browser testing** beyond Chrome, Safari on iPhone first.

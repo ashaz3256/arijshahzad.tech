@@ -103,7 +103,7 @@ export const ENTRIES: Entry[] = [
     id: 'haggle',
     room: 'workshop',
     title: 'Haggle',
-    subtitle: 'PayPal AI Hackathon, Nov 2026', // TODO: confirm with Arij (was it submitted?)
+    subtitle: 'Submitted to the PayPal AI Hackathon, Nov 2026',
     summary: 'Two AI agents negotiate a deal for a buyer and a seller.',
     bullets: [
       'Each person sets limits, and their agent negotiates inside them.',
@@ -262,7 +262,7 @@ export const ENTRIES: Entry[] = [
       'Built the Lumara Web Dev Academy course site, and mentor a work-experience student through it.',
     ],
     tags: ['JavaScript', 'PHP', 'HTML/CSS', 'Shopify', 'Vercel', 'Git'],
-    links: [], // TODO: confirm with Arij (link)
+    links: [{ label: 'lumara.consulting', href: 'https://lumara.consulting' }],
   },
   {
     id: 'sky',
