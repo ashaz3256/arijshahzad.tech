@@ -78,27 +78,28 @@ export const WALLS: Wall[] = [
   { x: 12, z: 11, len: 2, dir: 'z' },
 ]
 
-// Placeholder boxes. `entry` links an object to its text in content/portfolio.ts.
+// Each object's footprint and height. Its model is in objects/, looked up by id.
+// `entry` links an object to its text in content/portfolio.ts.
 export const FURNITURE: Furniture[] = [
   { id: 'welcome-mat', room: 'hallway', x: 9, z: 11, w: 1, d: 1, h: 0.05, flat: true, entry: 'intro' },
   { id: 'coat-rack', room: 'hallway', x: 11, z: 12, w: 1, d: 1, h: 1.7, entry: 'contact' },
 
-  { id: 'rc-car', room: 'workshop', x: 1, z: 1, w: 1, d: 1, h: 0.4, entry: 'rescue-scout' },
-  { id: 'car-ramp', room: 'workshop', x: 4, z: 0, w: 3, d: 2, h: 1.1, entry: 'moddiy' },
-  { id: 'robots-table', room: 'workshop', x: 0, z: 4, w: 2, d: 1, h: 0.9, entry: 'haggle' },
-  { id: 'card-table', room: 'workshop', x: 6, z: 4, w: 2, d: 2, h: 0.8, entry: 'tilt' },
+  { id: 'rc-car', room: 'workshop', x: 1, z: 1, w: 1, d: 1, h: 0.45, entry: 'rescue-scout' },
+  { id: 'car-ramp', room: 'workshop', x: 4, z: 0, w: 3, d: 2, h: 1.25, entry: 'moddiy' },
+  { id: 'robots-table', room: 'workshop', x: 0, z: 4, w: 2, d: 1, h: 1.1, entry: 'haggle' },
+  { id: 'card-table', room: 'workshop', x: 6, z: 4, w: 2, d: 2, h: 0.75, entry: 'tilt' },
 
-  { id: 'desk-pc', room: 'study', x: 11, z: 0, w: 2, d: 1, h: 1, entry: 'claude-workflows' },
-  { id: 'wall-screen', room: 'study', x: 14, z: 0, w: 3, d: 1, h: 1.8, entry: 'briefing-bot' },
+  { id: 'desk-pc', room: 'study', x: 11, z: 0, w: 2, d: 1, h: 1.25, entry: 'claude-workflows' },
+  { id: 'wall-screen', room: 'study', x: 14, z: 0, w: 3, d: 1, h: 1.85, entry: 'briefing-bot' },
 
-  { id: 'laptop', room: 'office', x: 17, z: 8, w: 1, d: 2, h: 0.9, entry: 'lumara' },
-  { id: 'headset', room: 'office', x: 15, z: 12, w: 1, d: 1, h: 0.8, entry: 'sky' },
+  { id: 'laptop', room: 'office', x: 17, z: 8, w: 1, d: 2, h: 0.95, entry: 'lumara' },
+  { id: 'headset', room: 'office', x: 15, z: 12, w: 1, d: 1, h: 0.95, entry: 'sky' },
   { id: 'whiteboard', room: 'office', x: 12, z: 12, w: 2, d: 1, h: 1.6, entry: 'future-flow' },
 
   { id: 'bookshelf', room: 'living', x: 0, z: 8, w: 1, d: 2, h: 1.8, entry: 'education' },
-  { id: 'trophy-shelf', room: 'living', x: 0, z: 11, w: 1, d: 1, h: 1.3, entry: 'hackathons' },
+  { id: 'trophy-shelf', room: 'living', x: 0, z: 11, w: 1, d: 1, h: 1.25, entry: 'hackathons' },
   { id: 'toolbox', room: 'living', x: 3, z: 12, w: 1, d: 1, h: 0.5, entry: 'skills' },
-  { id: 'sofa', room: 'living', x: 2, z: 10, w: 2, d: 1, h: 0.7 },
+  { id: 'sofa', room: 'living', x: 2, z: 10, w: 2, d: 1, h: 0.75 },
 ]
 
 /** World x of the centre of tile column x (same idea for z). */

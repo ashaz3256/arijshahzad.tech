@@ -1,0 +1,106 @@
+import { theme } from '../theme.ts'
+import { DARK, METAL, Parts, WHITE, WOOD, WOOD_DARK, type Part } from './Parts.tsx'
+
+const A = theme.furniture.workshop
+const SIDE: [number, number, number] = [Math.PI / 2, 0, 0] // wheel lying on its axle
+
+// Rescue Scout: a small RC car with a camera on the front
+const RC_BOX: Part[] = [
+  { p: [0, 0.13, 0], s: [0.55, 0.1, 0.3], c: A },
+  { p: [-0.05, 0.22, 0], s: [0.26, 0.1, 0.24], c: '#b94d4b' },
+  { p: [0.2, 0.24, 0], s: [0.1, 0.1, 0.12], c: DARK }, // camera
+  { p: [-0.22, 0.4, 0.1], s: [0.015, 0.4, 0.015], c: METAL }, // aerial
+]
+const RC_CYL: Part[] = [
+  { p: [0.18, 0.09, 0.17], s: [0.18, 0.07, 0.18], r: SIDE, c: DARK },
+  { p: [0.18, 0.09, -0.17], s: [0.18, 0.07, 0.18], r: SIDE, c: DARK },
+  { p: [-0.18, 0.09, 0.17], s: [0.18, 0.07, 0.18], r: SIDE, c: DARK },
+  { p: [-0.18, 0.09, -0.17], s: [0.18, 0.07, 0.18], r: SIDE, c: DARK },
+]
+const RC_GLOW: Part[] = [{ p: [0.252, 0.24, 0], s: [0.005, 0.05, 0.05], c: '#56c1c9' }]
+
+export const RcCar = () => (
+  <>
+    <Parts items={RC_BOX} />
+    <Parts items={RC_CYL} shape="cyl" />
+    <Parts items={RC_GLOW} glow />
+  </>
+)
+
+// ModDIY: a car up on a ramp
+const RAMP_BOX: Part[] = [
+  { p: [1.05, 0.25, 0.55], s: [0.1, 0.5, 0.1], c: METAL },
+  { p: [1.05, 0.25, -0.55], s: [0.1, 0.5, 0.1], c: METAL },
+  { p: [-1.05, 0.25, 0.55], s: [0.1, 0.5, 0.1], c: METAL },
+  { p: [-1.05, 0.25, -0.55], s: [0.1, 0.5, 0.1], c: METAL },
+  { p: [0, 0.52, 0.4], s: [2.5, 0.06, 0.3], c: '#f2a65a' },
+  { p: [0, 0.52, -0.4], s: [2.5, 0.06, 0.3], c: '#f2a65a' },
+  { p: [0, 0.84, 0], s: [1.8, 0.3, 0.85], c: A }, // body
+  { p: [-0.1, 1.09, 0], s: [0.95, 0.22, 0.75], c: '#2b3350' }, // cabin
+  { p: [0.905, 0.86, 0.28], s: [0.02, 0.08, 0.16], c: '#fff3c4' },
+  { p: [0.905, 0.86, -0.28], s: [0.02, 0.08, 0.16], c: '#fff3c4' },
+]
+const RAMP_CYL: Part[] = [
+  { p: [0.58, 0.7, 0.42], s: [0.34, 0.14, 0.34], r: SIDE, c: DARK },
+  { p: [0.58, 0.7, -0.42], s: [0.34, 0.14, 0.34], r: SIDE, c: DARK },
+  { p: [-0.58, 0.7, 0.42], s: [0.34, 0.14, 0.34], r: SIDE, c: DARK },
+  { p: [-0.58, 0.7, -0.42], s: [0.34, 0.14, 0.34], r: SIDE, c: DARK },
+]
+
+export const CarRamp = () => (
+  <>
+    <Parts items={RAMP_BOX} />
+    <Parts items={RAMP_CYL} shape="cyl" />
+  </>
+)
+
+// Haggle: two robots facing each other across a table
+const ROBOT_BOX: Part[] = [
+  { p: [0, 0.55, 0], s: [1.75, 0.06, 0.75], c: WOOD },
+  { p: [0.78, 0.26, 0.3], s: [0.07, 0.52, 0.07], c: WOOD_DARK },
+  { p: [0.78, 0.26, -0.3], s: [0.07, 0.52, 0.07], c: WOOD_DARK },
+  { p: [-0.78, 0.26, 0.3], s: [0.07, 0.52, 0.07], c: WOOD_DARK },
+  { p: [-0.78, 0.26, -0.3], s: [0.07, 0.52, 0.07], c: WOOD_DARK },
+  { p: [-0.45, 0.72, 0], s: [0.22, 0.26, 0.2], c: '#56c1c9' },
+  { p: [-0.45, 0.93, 0], s: [0.18, 0.14, 0.18], c: WHITE },
+  { p: [-0.45, 1.05, 0], s: [0.015, 0.1, 0.015], c: METAL },
+  { p: [0.45, 0.72, 0], s: [0.22, 0.26, 0.2], c: A },
+  { p: [0.45, 0.93, 0], s: [0.18, 0.14, 0.18], c: WHITE },
+  { p: [0.45, 1.05, 0], s: [0.015, 0.1, 0.015], c: METAL },
+  { p: [0, 0.59, 0], s: [0.18, 0.015, 0.24], c: WHITE }, // the deal on the table
+]
+const ROBOT_GLOW: Part[] = [
+  { p: [-0.357, 0.94, 0], s: [0.005, 0.04, 0.12], c: '#56c1c9' },
+  { p: [0.357, 0.94, 0], s: [0.005, 0.04, 0.12], c: A },
+]
+
+export const RobotsTable = () => (
+  <>
+    <Parts items={ROBOT_BOX} />
+    <Parts items={ROBOT_GLOW} glow />
+  </>
+)
+
+// Tilt: a round card table
+const CARD_CYL: Part[] = [
+  { p: [0, 0.03, 0], s: [0.8, 0.06, 0.8], c: WOOD_DARK },
+  { p: [0, 0.3, 0], s: [0.2, 0.56, 0.2], c: WOOD_DARK },
+  { p: [0, 0.6, 0], s: [1.6, 0.08, 1.6], c: WOOD },
+  { p: [0, 0.645, 0], s: [1.42, 0.02, 1.42], c: '#3f8f6b' },
+  { p: [0.3, 0.69, 0.25], s: [0.12, 0.07, 0.12], c: A },
+  { p: [0.45, 0.68, 0.1], s: [0.12, 0.05, 0.12], c: WHITE },
+  { p: [-0.4, 0.69, -0.2], s: [0.12, 0.07, 0.12], c: '#f6d365' },
+]
+const CARD_BOX: Part[] = [
+  { p: [-0.15, 0.66, 0.3], s: [0.14, 0.008, 0.2], r: [0, 0.3, 0], c: WHITE },
+  { p: [0.02, 0.662, 0.33], s: [0.14, 0.008, 0.2], r: [0, -0.2, 0], c: WHITE },
+  { p: [0.2, 0.66, -0.35], s: [0.14, 0.008, 0.2], r: [0, 1.2, 0], c: WHITE },
+  { p: [-0.3, 0.66, -0.42], s: [0.14, 0.008, 0.2], r: [0, 0.8, 0], c: A },
+]
+
+export const CardTable = () => (
+  <>
+    <Parts items={CARD_CYL} shape="cyl" />
+    <Parts items={CARD_BOX} />
+  </>
+)

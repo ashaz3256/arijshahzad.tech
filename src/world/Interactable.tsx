@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
-import { BackSide, type Mesh } from 'three'
+import type { Mesh } from 'three'
 import { entryById } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
 import { REDUCED_MOTION, pinchedRecently } from './input.ts'
@@ -10,12 +10,12 @@ import { theme } from './theme.ts'
 import styles from './Interactable.module.css'
 
 const TAP_SLOP = 8
-const OUTLINE = 0.1
+const FRAME = 0.07
 // Phones have no hover, so labels there show for the whole current room.
 const NO_HOVER = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches
 
 /**
- * Wraps the mesh for one clickable object. Adds the hit box, the outline,
+ * Wraps the model for one clickable object. Adds the hit box, the highlight,
  * the floating label and the marker, and starts the walk-then-open on tap.
  * `children` is the visible model; swapping it changes nothing here.
  */
@@ -54,24 +54,31 @@ export function Interactable({ f, children }: { f: Furniture; children?: ReactNo
 
   return (
     <group position={[tileX(f.x) + (f.w - 1) / 2, 0, tileZ(f.z) + (f.d - 1) / 2]}>
-      {/* hit box and placeholder model in one */}
-      <mesh
-        position-y={h / 2 + 0.001}
-        castShadow={!f.flat}
-        receiveShadow
-        onClick={onClick}
-        onPointerOver={onOver}
-        onPointerOut={onOut}
-      >
-        <boxGeometry args={[f.w - 0.16, f.flat ? f.h : h, f.d - 0.16]} />
-        <meshStandardMaterial color={theme.furniture[f.room]} />
+      {/* invisible hit box: takes the taps, whatever the model looks like */}
+      <mesh position-y={h / 2 + 0.001} onClick={onClick} onPointerOver={onOver} onPointerOut={onOut}>
+        <boxGeometry args={[f.w - 0.16, h, f.d - 0.16]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
       </mesh>
-      {/* outline: a slightly larger shell drawn inside-out */}
+      {/* highlight: a bright frame on the floor round the object */}
       {active && (
-        <mesh position-y={h / 2 + 0.001}>
-          <boxGeometry args={[f.w - 0.16 + OUTLINE, (f.flat ? f.h : h) + OUTLINE, f.d - 0.16 + OUTLINE]} />
-          <meshBasicMaterial color={theme.outline} side={BackSide} />
-        </mesh>
+        <group position-y={0.03}>
+          <mesh position-z={f.d / 2 - FRAME / 2}>
+            <boxGeometry args={[f.w, 0.03, FRAME]} />
+            <meshBasicMaterial color={theme.outline} toneMapped={false} />
+          </mesh>
+          <mesh position-z={-f.d / 2 + FRAME / 2}>
+            <boxGeometry args={[f.w, 0.03, FRAME]} />
+            <meshBasicMaterial color={theme.outline} toneMapped={false} />
+          </mesh>
+          <mesh position-x={f.w / 2 - FRAME / 2}>
+            <boxGeometry args={[FRAME, 0.03, f.d]} />
+            <meshBasicMaterial color={theme.outline} toneMapped={false} />
+          </mesh>
+          <mesh position-x={-f.w / 2 + FRAME / 2}>
+            <boxGeometry args={[FRAME, 0.03, f.d]} />
+            <meshBasicMaterial color={theme.outline} toneMapped={false} />
+          </mesh>
+        </group>
       )}
       {children}
       {!seen && (

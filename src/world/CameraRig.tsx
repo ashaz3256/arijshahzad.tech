@@ -11,6 +11,10 @@ const HEIGHT = 32 // gives a tilt of roughly 39 degrees
 const VIEW_SPAN = 15 // world units that should fit across the screen at zoom 1
 const DAMPING = 8
 const FOCUS_DAMPING = 4
+const INTRO_SECONDS = 2.4
+
+// The opening move plays once per visit, not again after coming back from Quick view.
+let introPlayed = REDUCED_MOTION
 
 // centre of each room in world units: [x, z]
 const CENTRE = Object.fromEntries(
@@ -26,8 +30,10 @@ const CENTRE = Object.fromEntries(
  */
 export function CameraRig() {
   const gl = useThree((s) => s.gl)
-  const angle = useRef(BASE_ANGLE)
-  const zoom = useRef(1)
+  // Intro: start pulled back and turned a little, then settle into the hallway.
+  const intro = useRef(introPlayed ? 0 : INTRO_SECONDS)
+  const angle = useRef(introPlayed ? BASE_ANGLE + useWorld.getState().rotStep * QUARTER : BASE_ANGLE - 0.9)
+  const zoom = useRef(introPlayed ? useWorld.getState().zoom : 0.42)
   const fx = useRef(CENTRE[useWorld.getState().room][0])
   const fz = useRef(CENTRE[useWorld.getState().room][1])
 
@@ -85,8 +91,13 @@ export function CameraRig() {
 
   useFrame(({ camera, size }, dt) => {
     const s = useWorld.getState()
-    // with reduced motion the camera jumps instead of gliding
-    const k = REDUCED_MOTION ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * DAMPING)
+    if (intro.current > 0) {
+      intro.current -= dt
+      introPlayed = true
+    }
+    // with reduced motion the camera jumps instead of gliding; the intro glides slowly
+    const damping = intro.current > 0 ? 2 : DAMPING
+    const k = REDUCED_MOTION ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * damping)
     angle.current += (BASE_ANGLE + s.rotStep * QUARTER - angle.current) * k
     zoom.current += (s.zoom - zoom.current) * k
 

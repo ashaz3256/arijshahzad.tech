@@ -16,6 +16,7 @@ export function Character() {
   const yaw = useRef(0)
   const targetYaw = useRef(0)
   const stride = useRef(0)
+  const idle = useRef(0)
 
   useFrame((_, rawDt) => {
     const g = root.current
@@ -65,6 +66,12 @@ export function Character() {
     stride.current = moved ? stride.current + dt * 14 : 0
     const hop = moved && !REDUCED_MOTION ? Math.abs(Math.sin(stride.current)) * 0.08 : 0
     b.position.y += (hop - b.position.y) * Math.min(1, dt * 20)
+
+    // idle: breathe and glance from side to side
+    idle.current = moved || REDUCED_MOTION ? 0 : idle.current + dt
+    const settle = Math.min(1, idle.current) // ease in over the first second
+    b.scale.y = 1 + Math.sin(idle.current * 2.2) * 0.02 * settle
+    b.rotation.y = Math.sin(idle.current * 0.8) * 0.25 * settle
   })
 
   const c = theme.character
