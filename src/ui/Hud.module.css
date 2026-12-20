@@ -25,12 +25,23 @@
   opacity: 0.75;
 }
 
-.hud button {
-  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+.hud button,
+.top a {
+  border: 2px solid var(--edge);
+  border-radius: 5px;
+  box-shadow: 0 4px 0 var(--edge);
   background: var(--button);
   color: inherit;
+  font-family: var(--display);
   cursor: pointer;
   touch-action: manipulation;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.hud button:active,
+.top a:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--edge);
 }
 
 .hud button:focus-visible {
@@ -51,13 +62,8 @@
 .controls button {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
   font-size: 1.3rem;
   line-height: 1;
-}
-
-.controls button:active {
-  filter: brightness(0.92);
 }
 
 .rooms {
@@ -66,9 +72,11 @@
   right: 0;
   bottom: max(10px, env(safe-area-inset-bottom));
   display: flex;
+
   gap: 8px;
   justify-content: safe center;
-  padding: 2px max(12px, env(safe-area-inset-left)) 2px max(12px, env(safe-area-inset-right));
+  /* bottom space is for the block shadow */
+  padding: 2px max(12px, env(safe-area-inset-left)) 6px max(12px, env(safe-area-inset-right));
   overflow-x: auto;
   scrollbar-width: none;
   pointer-events: auto;
@@ -78,16 +86,16 @@
   flex: none;
   height: 44px;
   padding: 0 14px;
-  border-radius: 22px;
-  font-size: 0.9rem;
-  font-weight: 600;
+  /* each room button carries its room's colour */
+  border-bottom-color: var(--room);
+  font-size: 0.92rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .rooms button[aria-current='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
+  background: var(--room);
+  color: var(--edge);
 }
 
 .top {
@@ -106,11 +114,10 @@
   display: inline-flex;
   align-items: center;
   height: 40px;
-  padding: 0 14px;
-  border-radius: 20px;
+  padding: 0 13px;
   background: var(--accent);
-  color: var(--bg);
-  font-size: 0.88rem;
+  color: var(--edge);
+  font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -154,7 +161,6 @@
   width: auto;
   height: 40px;
   padding: 0 14px;
-  border-radius: 20px;
   clip-path: none;
   font-weight: 600;
 }

@@ -14,6 +14,7 @@ root.setProperty('--bg', theme.bg)
 root.setProperty('--ink', theme.ink)
 root.setProperty('--button', theme.button)
 root.setProperty('--accent', theme.accent)
+for (const [room, colour] of Object.entries(theme.furniture)) root.setProperty(`--room-${room}`, colour)
 
 // The 3D bundle is the heavy part, so it loads after the page shell.
 const World = lazy(() => import('./world/World.tsx'))

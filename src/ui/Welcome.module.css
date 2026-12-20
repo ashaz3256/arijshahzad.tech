@@ -6,10 +6,11 @@
   transform: translateX(-50%);
   width: min(26rem, calc(100% - 24px));
   padding: 0.9rem 1rem;
-  border-radius: 14px;
+  border: 2px solid var(--edge);
+  border-radius: 6px;
   background: var(--button);
   color: var(--ink);
-  box-shadow: 0 8px 30px #0007;
+  box-shadow: 0 6px 0 var(--edge);
 }
 
 .card p {
@@ -27,24 +28,30 @@
 
 .primary,
 .secondary {
-  padding: 8px 14px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.88rem;
+  padding: 7px 13px;
+  border: 2px solid var(--edge);
+  border-radius: 5px;
+  box-shadow: 0 3px 0 var(--edge);
+  font-family: var(--display);
+  font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
 }
 
+.primary:active,
+.secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+
 .primary {
-  border: 1px solid var(--accent);
   background: var(--accent);
-  color: var(--bg);
+  color: var(--edge);
 }
 
 .secondary {
-  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
-  background: none;
+  background: var(--bg);
   color: inherit;
 }
 

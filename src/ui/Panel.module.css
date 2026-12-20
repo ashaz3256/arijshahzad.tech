@@ -13,9 +13,10 @@
   height: 100%;
   overflow-y: auto;
   padding: 1.5rem 1.4rem max(1.5rem, env(safe-area-inset-bottom));
+  border-left: 8px solid var(--room, var(--accent));
   background: var(--button);
   color: var(--ink);
-  box-shadow: -8px 0 30px #0006;
+  box-shadow: -8px 0 0 var(--edge);
   animation: slide-in 0.22s ease-out;
 }
 
@@ -32,14 +33,15 @@
 }
 
 .panel h2 {
-  margin: 0 2.5rem 0 0;
-  font-size: 1.4rem;
+  margin: 0 3rem 0 0;
+  font-size: 1.7rem;
+  line-height: 1.1;
 }
 
 .subtitle {
   margin: 0.3rem 0 0;
   font-size: 0.85rem;
-  color: var(--accent);
+  color: var(--room, var(--accent));
   font-weight: 600;
 }
 
@@ -71,21 +73,34 @@
 }
 
 .tags li {
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
   font-size: 0.78rem;
 }
 
 .links a {
   display: inline-block;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--bg);
-  font-size: 0.9rem;
+  padding: 8px 14px;
+  border: 2px solid var(--edge);
+  border-radius: 5px;
+  box-shadow: 0 4px 0 var(--edge);
+  background: var(--room, var(--accent));
+  color: var(--edge);
+  font-family: var(--display);
+  font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.links {
+  padding-bottom: 6px;
+}
+
+.links a:active,
+.close:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--edge);
 }
 
 .close {
@@ -94,9 +109,10 @@
   right: 0.9rem;
   width: 40px;
   height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  border: 2px solid var(--edge);
+  border-radius: 5px;
+  box-shadow: 0 3px 0 var(--edge);
+  background: var(--bg);
   color: inherit;
   font-size: 1.5rem;
   line-height: 1;
@@ -118,8 +134,9 @@
     width: 100%;
     height: auto;
     max-height: 72dvh;
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -8px 30px #0006;
+    border-left: 0;
+    border-top: 8px solid var(--room, var(--accent));
+    box-shadow: 0 -6px 0 var(--edge);
     animation-name: slide-up;
   }
 }
@@ -131,11 +148,18 @@
 }
 
 .detail h3 {
-  margin: 1.2rem 0 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--accent);
+  margin: 1.3rem 0 0;
+  font-size: 1.02rem;
+}
+
+/* a small block in the room's colour marks each heading */
+.detail h3::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.45em;
+  background: var(--room, var(--accent));
 }
 
 .detail ul {

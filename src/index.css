@@ -11,6 +11,20 @@ body,
   margin: 0;
 }
 
+/* Shared look: chunky blocks with a hard shadow, like the things in the house. */
+:root {
+  --display: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --edge: #0d101a;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  letter-spacing: -0.01em;
+}
+
 body {
   overflow: hidden;
   overscroll-behavior: none;

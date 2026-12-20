@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type React from 'react'
 import { entryById } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
 import { MediaList } from './MediaList.tsx'
@@ -32,6 +33,7 @@ export function Panel() {
     <div className={styles.backdrop} onClick={close}>
       <aside
         className={styles.panel}
+        style={{ '--room': `var(--room-${entry.room})` } as React.CSSProperties}
         role="dialog"
         aria-modal="true"
         aria-labelledby="panel-title"

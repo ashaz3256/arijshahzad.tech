@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import type React from 'react'
 import { ENTRIES, SITE } from '../content/portfolio.ts'
 import { useWorld } from '../store.ts'
 import { ROOMS } from '../world/layout.ts'
@@ -80,6 +81,7 @@ export function Hud() {
             key={r.id}
             type="button"
             onClick={() => goToRoom(r.id)}
+            style={{ '--room': `var(--room-${r.id})` } as React.CSSProperties}
             aria-current={room === r.id ? 'true' : undefined}
           >
             {r.label}

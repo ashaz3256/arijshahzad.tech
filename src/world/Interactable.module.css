@@ -1,8 +1,10 @@
 .label {
   display: block;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  padding: 2px 8px;
+  border: 2px solid var(--edge);
+  border-radius: 4px;
+  background: var(--button);
+  font-family: var(--display);
   color: var(--ink);
   font-size: 0.75rem;
   font-weight: 600;
@@ -13,5 +15,5 @@
 
 .active {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--edge);
 }

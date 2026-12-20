@@ -60,6 +60,10 @@ Every object is a low-poly model made of boxes and cylinders in flat colours. Ea
 
 The "Dusk" look: dark navy background, muted floors in a different colour per room, bright furniture in one accent colour per room, and a rounded figure in a yellow jumper. All colours are in `src/world/theme.ts`. A lighter "Warm paper" look with a blocky figure was tried at M3 and dropped.
 
+### Look of the pages and controls
+
+The controls, labels and panels are styled as blocks: square corners, a dark edge and a hard drop shadow that flattens when pressed, so they match the objects in the house. Each room has one colour (its furniture colour), which marks that room's button, the edge of its panels and its headings. The Quick view is set like a document: a serif for reading, plain underlined links, thin rules, no cards. Headings and buttons use Bricolage Grotesque, bundled with the site. The first version used rounded cards and orange pill buttons everywhere and was replaced because it looked like every AI-built site.
+
 ### Interaction
 
 1. Hover or focus an object: a bright frame on the floor round it, plus a small floating label. On phones, which have no hover, labels show for every object in the current room.
