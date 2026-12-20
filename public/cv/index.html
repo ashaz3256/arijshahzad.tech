@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- The CV as a web page, at /cv. It is a hand-kept copy of public/cv.pdf:
+     when the CV changes, change both. Printing this page gives one A4 sheet. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arij Shahzad: CV</title>
+    <meta name="description" content="CV of Arij Shahzad, Computer Science and Mathematics student at the University of Manchester." />
+    <link rel="canonical" href="https://arijshahzad.tech/cv" />
+    <link rel="icon" href="/favicon.svg" />
+    <style>
+      @page { size: A4; margin: 0.42in 0.6in; }
+      * { box-sizing: border-box; }
+      html { background: #f5f0e6; }
+      body {
+        margin: 0;
+        color: #1b1e2b;
+        font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      a { color: inherit; }
+
+      .bar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 10px max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left));
+        border-bottom: 2px solid #0d101a;
+        background: #f5f0e6;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+      .bar a.back { text-underline-offset: 0.2em; }
+      .bar a.get {
+        padding: 7px 13px;
+        border: 2px solid #0d101a;
+        border-radius: 5px;
+        box-shadow: 0 3px 0 #0d101a;
+        background: #f2a65a;
+        color: #0d101a;
+        text-decoration: none;
+      }
+      .bar a.get:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d101a; }
+      .bar a:focus-visible { outline: 3px solid #1b1e2b; outline-offset: 3px; }
+
+      main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+      h1 { margin: 0; font-size: 2.2rem; line-height: 1.1; }
+      .contact { margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; font-size: 0.95rem; }
+      .contact .sep { display: none; }
+      h2 {
+        margin: 2rem 0 0.7rem;
+        padding-bottom: 0.2rem;
+        border-bottom: 2px solid #1b1e2b;
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      p { margin: 0; }
+      .row { display: flex; justify-content: space-between; gap: 1rem; }
+      .row > span:last-child { flex: none; text-align: right; }
+      .row + .row { font-style: italic; }
+      .row b { font-style: normal; }
+      ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+      li + li { margin-top: 0.2rem; }
+      .item + .item { margin-top: 0.9rem; }
+
+      @media (max-width: 520px) {
+        .row { flex-direction: column; gap: 0; }
+        .row > span:last-child { text-align: left; opacity: 0.75; font-size: 0.92rem; }
+      }
+
+      /* On paper it is the same one-page CV as the PDF. */
+      @media print {
+        html { background: #fff; }
+        body { color: #000; font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif; font-size: 9.1pt; line-height: 1.3; }
+        .bar { display: none; }
+        main { max-width: none; padding: 0; }
+        a { text-decoration: none; }
+        h1 { text-align: center; font-size: 21pt; }
+        .contact { display: block; margin-top: 4pt; text-align: center; font-size: inherit; }
+        .contact .sep { display: inline; }
+        h2 { margin: 8pt 0 4pt; padding-bottom: 1pt; border-bottom: 0.6pt solid #000; font-size: 10.6pt; letter-spacing: 0; }
+        .row { flex-direction: row; gap: 12pt; }
+        .row > span:last-child { opacity: 1; font-size: inherit; }
+        ul { margin-top: 1.5pt; padding-left: 1.3em; }
+        li + li { margin-top: 0.6pt; }
+        .item + .item { margin-top: 3.5pt; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <a class="back" href="/">Back to the site</a>
+      <a class="get" href="/cv.pdf" download="Arij_Shahzad_CV.pdf">Download PDF</a>
+    </div>
+    <main>
+      <h1>Arij Shahzad</h1>
+      <p class="contact">
+        <span>Manchester, UK</span><span class="sep"> | </span>
+        <a href="mailto:marijshahzad567@gmail.com">marijshahzad567@gmail.com</a><span class="sep"> | </span>
+        <a href="https://arijshahzad.tech">arijshahzad.tech</a><span class="sep"> | </span>
+        <a href="https://www.linkedin.com/in/arij-shahzad-b6bbb5283">linkedin.com/in/arij-shahzad-b6bbb5283</a><span class="sep"> | </span>
+        <a href="https://github.com/ashaz3256">github.com/ashaz3256</a>
+      </p>
+
+      <h2>Profile</h2>
+      <p>Computer Science and Mathematics student who builds with Claude: agents, custom Skills and API integrations, shipped in hackathons and client work. Co-founder of a software agency, with two years of customer-facing technical work at Sky.</p>
+
+      <h2>Projects and Hackathons</h2>
+      <div class="item">
+        <div class="row"><b>ModDIY – 2nd place, Accelerate ME Hackathon, Manchester</b><span>Dec 2026</span></div>
+        <ul>
+          <li>Team of three built an AI assistant for car owners in six hours: Buy (trust check on used-car listings), Fix (fault diagnosis and repair help) and Mod (modification planning).</li>
+          <li>Pitched the product to the judges and wrote the submission. <a href="https://moddiy.vercel.app">moddiy.vercel.app</a></li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Haggle – PayPal AI Hackathon</b><span>Nov 2026</span></div>
+        <ul>
+          <li>Two AI agents negotiate a deal for a buyer and a seller inside limits each person sets. Both people approve the result before PayPal settles the payment.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Rescue Scout – Nebius x NVIDIA Global AI Hackathon</b><span>Oct 2026</span></div>
+        <ul>
+          <li>Our team built a search robot: an RC car that finds a target in a room it has never seen, using one camera and an NVIDIA Nemotron vision model. Python, Flask, OpenCV and an ESP32.</li>
+          <li>Led the navigation software. Cut each decision from about 4 seconds to 1 second with shorter prompts and smaller images. The car found the target in 5 of 5 test runs. <a href="https://devpost.com/software/rescue-scout">devpost.com/software/rescue-scout</a></li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Pre-market Briefing Bot</b><span>2026</span></div>
+        <ul>
+          <li>Python bot that pulls market data, summarises it with the Anthropic API and posts to Telegram every weekday. Runs on a GitHub Actions schedule with no manual steps.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Claude Code agent workflows</b><span>2026</span></div>
+        <ul>
+          <li>Set up a reusable delegation system for my Roblox games: one model plans, others build, and a scheduled task keeps development moving unattended. Wrote custom Claude Skills for repeat jobs.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Tilt – OxHack 26, University of Oxford</b><span>Oct 2026</span></div>
+        <ul>
+          <li>Party game where AI players judge if you are lying. Built the data science: a per-player Bayesian model.</li>
+        </ul>
+      </div>
+
+      <h2>Experience</h2>
+      <div class="item">
+        <div class="row"><b>Lumara</b><span>Present</span></div>
+        <div class="row"><span>Co-founder, software agency</span><span>Remote</span></div>
+        <ul>
+          <li>Scope, build and deploy client sites (JavaScript, PHP, Vercel, Shopify), from first demo to live. Clients include a UK handmade mattress brand, a luxury jewellery brand and a short-stay rental business.</li>
+          <li>Built the Lumara Web Dev Academy course site and mentor a work-experience student through it.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Sky</b><span>Aug 2026 – Present</span></div>
+        <div class="row"><span>Technical Support Specialist, Rescue Support</span><span>Leeds, UK</span></div>
+        <ul>
+          <li>Handle escalated technical cases where customers have called three or four times without a fix at first contact.</li>
+          <li>Investigate and resolve them with the team’s extra permissions, on average within two working days.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Sky</b><span>Jul 2024 – Aug 2026</span></div>
+        <div class="row"><span>Technical Support Specialist</span><span>Leeds, UK</span></div>
+        <ul>
+          <li>Supported customers across Sky Glass, Stream, Broadband and Talk, part-time alongside study.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Future Flow Tuition</b><span>Sep 2025 – Present</span></div>
+        <div class="row"><span>Co-founder and Tutor</span><span>Online</span></div>
+        <ul>
+          <li>Teach GCSE and A-level maths and physics, explaining technical ideas to students at different levels.</li>
+        </ul>
+      </div>
+
+      <h2>Education</h2>
+      <div class="item">
+        <div class="row"><b>University of Manchester</b><span>2025 – 2029 (expected)</span></div>
+        <div class="row"><span>BSc Computer Science and Mathematics with Integrated Foundation Year</span><span>Manchester, UK</span></div>
+        <ul>
+          <li>Foundation Year (2025–26): 74% overall average, a First-class equivalent, with a 91% coursework average.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="row"><b>Dixons Sixth Form</b><span>2020 – 2022</span></div>
+        <div class="row"><span>A-levels: Mathematics, Chemistry, Physics</span><span>Bradford, UK</span></div>
+      </div>
+
+      <h2>Skills</h2>
+      <ul>
+        <li><b>Languages and tools:</b> Python, JavaScript, PHP, HTML/CSS, Git, GitHub Actions, Vercel, Flask, OpenCV</li>
+        <li><b>AI:</b> Anthropic API, Claude Code (agents, Skills, scheduled tasks), prompt design, vision models</li>
+      </ul>
+    </main>
+  </body>
+</html>

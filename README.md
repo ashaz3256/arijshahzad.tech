@@ -96,3 +96,7 @@ Pushing to `main` deploys to production on Vercel. Pushing any other branch buil
 ## Object pictures
 
 The Quick view shows a small picture of each object from the house. They are in `public/objects/`, one per entry. After changing a model, retake them with `npm run shots` (needs Google Chrome). `tools/shot.html` draws one object; `scripts/shots.ts` opens it once per object and saves what it sends back.
+
+## CV
+
+The CV is a page at `/cv` (`public/cv/index.html`) with a button to download `public/cv.pdf`. The two are separate copies of the same text, so change both together. Printing the page gives the same single A4 sheet.

@@ -38,7 +38,7 @@ export function Welcome() {
           Read it on one page
         </a>
         {__HAS_CV__ && (
-          <a href="/cv.pdf" download className={styles.secondary}>
+          <a href="/cv" className={styles.secondary}>
             CV
           </a>
         )}

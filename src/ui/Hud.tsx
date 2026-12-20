@@ -39,7 +39,7 @@ export function Hud() {
           Quick view
         </a>
         {__HAS_CV__ && (
-          <a href="/cv.pdf" download>
+          <a href="/cv">
             CV
           </a>
         )}

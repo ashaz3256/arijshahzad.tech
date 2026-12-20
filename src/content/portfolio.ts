@@ -96,7 +96,7 @@ export const ENTRIES: Entry[] = [
     ],
     tags: [],
     links: [
-      { label: 'Download CV', href: '/cv.pdf' },
+      { label: 'Read my CV', href: '/cv' },
       { label: 'Email me', href: EMAIL },
     ],
   },
@@ -111,7 +111,7 @@ export const ENTRIES: Entry[] = [
       { label: 'Email', href: EMAIL },
       { label: 'LinkedIn', href: LINKEDIN },
       { label: 'GitHub', href: GITHUB },
-      { label: 'CV (PDF)', href: '/cv.pdf' },
+      { label: 'CV', href: '/cv' },
     ],
   },
 

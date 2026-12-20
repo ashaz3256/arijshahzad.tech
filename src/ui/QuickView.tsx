@@ -15,7 +15,7 @@ const external = (href: string) => (href.startsWith('mailto:') || href.startsWit
  * JavaScript and search engines can read it.
  */
 export function QuickView({ has3d = true }: { has3d?: boolean }) {
-  const contact = (entryById('contact')?.links ?? []).filter((l) => l.href !== '/cv.pdf')
+  const contact = (entryById('contact')?.links ?? []).filter((l) => l.href !== '/cv')
   return (
     <div className={styles.page}>
       <main className={styles.inner}>
@@ -25,9 +25,7 @@ export function QuickView({ has3d = true }: { has3d?: boolean }) {
           {SITE.lookingFor && <p className={styles.looking}>{SITE.lookingFor}</p>}
           <p className={styles.contact}>
             {__HAS_CV__ && (
-              <a href="/cv.pdf" download>
-                Download CV
-              </a>
+              <a href="/cv">CV</a>
             )}
             {contact.map((l) => (
               <a key={l.href} href={l.href} target={external(l.href)} rel="noreferrer">
