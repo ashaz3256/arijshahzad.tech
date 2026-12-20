@@ -33,16 +33,14 @@ export type Entry = {
 
 export const SITE = {
   name: 'Arij Shahzad',
-  tagline: 'Computer Science and Mathematics student at Manchester. I build and ship AI projects.',
+  tagline: 'Computer Science and Maths at Manchester. I build things with AI.',
   description:
     'Arij Shahzad: Computer Science and Mathematics student at the University of Manchester who builds AI agents, vision and prediction projects. Five hackathons in 2026, co-founder of Lumara. CV, projects and contact details.',
   /** Two sentences for someone hiring, shown at the top of the Quick view and in the welcome card. */
   pitch:
-    'I am a Computer Science and Mathematics student who builds with AI: agents, vision models and prediction models, shipped in hackathons and in client work. I co-founded a software agency and have worked in customer-facing technical support at Sky since 2024.',
-  // TODO: confirm with Arij. One line on the roles you want and when you are
-  // free, for example "Looking for a summer 2027 internship in ...". It is
-  // shown under the pitch once it is filled in.
-  lookingFor: '',
+    'I\'m a Computer Science and Maths student at Manchester. I build things with AI, mostly at hackathons and for clients through Lumara, the agency I co-founded. I\'ve also worked in technical support at Sky since 2024.',
+  /** What I am after. Shown under the pitch. Taken from what Arij said in chat. */
+  lookingFor: 'I\'m looking for internships and placements in applied AI, and growing my own startups alongside.',
   /** Shown once per visit when the house loads. */
   welcome:
     'This is my portfolio as a small house. Tap the floor to walk, and tap an object to read about it. Short on time? Everything is also on one page.',
@@ -78,13 +76,12 @@ export const ENTRIES: Entry[] = [
     room: 'hallway',
     title: 'Arij Shahzad',
     subtitle: 'Computer Science and Mathematics, University of Manchester',
-    summary:
-      'Student who builds with AI: agents, vision models and prediction models, shipped in hackathons and in client work.',
+    summary: 'I build things with AI, mostly at hackathons and for clients.',
     bullets: [
-      'BSc Computer Science and Mathematics at the University of Manchester, 2025 to 2029. Foundation Year average 74%, a First-class equivalent.',
-      'Five hackathons between October and December 2026, including 2nd place at Accelerate ME with ModDIY.',
-      'Co-founder of Lumara, a software agency with live client sites.',
-      'At Sky since July 2024, now on the team that handles escalated technical cases.',
+      'I did five hackathons between October and December 2026. We came 2nd at Accelerate ME with ModDIY.',
+      'I co-founded Lumara, a software agency. We build websites for clients and put them live.',
+      'I\'ve worked at Sky since July 2024, now on the team that takes the escalated technical cases.',
+      'I\'m in first year at Manchester, after a foundation year where I averaged 74%.',
     ],
     sections: [
       {
@@ -124,33 +121,16 @@ export const ENTRIES: Entry[] = [
     room: 'workshop',
     title: 'ModDIY',
     subtitle: '2nd place, Accelerate ME Hackathon, Manchester, Dec 2026',
-    summary: 'AI assistant for car owners, built in six hours by a team of three.',
-    bullets: [
-      'Buy: a trust check on used-car listings.',
-      'Fix: fault diagnosis and repair help.',
-      'Mod: modification planning.',
-      'I pitched it to the judges and wrote the submission.',
-    ],
-    // the sections below are taken from the repo's README
+    // Arij's own wording, from his LinkedIn post about the hackathon
+    summary:
+      'You see mods on your own car in 3D before you buy anything. It then finds the parts from UK sellers and shows you how to fit them yourself.',
+    bullets: [],
     sections: [
       {
-        heading: 'Where the idea came from',
-        points: ['My own car modding. See the Cars entry.'],
+        text: 'About 60 of us had one day to build something people want. Three of us made ModDIY and came 2nd. I pitched it to the judges and wrote the submission.',
       },
       {
-        heading: 'What the live site does',
-        points: [
-          'Build studio: choose modifications on a 3D model of the car.',
-          'Product finder: give it a car and a modification, and it finds UK listings, checks the cost and opens fitting instructions for that exact product.',
-        ],
-      },
-      {
-        heading: 'How it is built',
-        points: [
-          'A Node.js server deployed on Vercel. Every push to the main branch goes live.',
-          'Unit, route and browser tests run from saved examples, so testing makes no paid AI calls.',
-          'The demo works with no accounts or keys set, which kept it safe to show on the day.',
-        ],
+        text: 'The idea came from my own car modding. It\'s a first demo, and we\'re working on taking it further. If you\'re into cars, fit mods or run a garage, tell me what you\'d want from it.',
       },
     ],
     tags: ['Anthropic API', 'Vercel AI SDK', 'Node.js'],
