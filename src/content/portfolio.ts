@@ -85,7 +85,7 @@ export const ENTRIES: Entry[] = [
       'Mod: modification planning.',
       'Built in six hours by a team of three. I pitched it to the judges and wrote the submission.',
     ],
-    tags: ['Anthropic API', 'Vercel AI SDK', 'Node.js'], // TODO: confirm with Arij (taken from the repo's package.json)
+    tags: ['Anthropic API', 'Vercel AI SDK', 'Node.js'],
     links: [
       { label: 'Live site', href: 'https://moddiy.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/ashaz3256/ModDIY' },
