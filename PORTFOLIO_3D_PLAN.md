@@ -113,7 +113,7 @@ The entries, by room:
 
 The text came from the first plan, the CV, and the READMEs of the public GitHub repos. The content file is the source of truth for wording; this file does not repeat it.
 
-Media in place so far: the ModDIY launch video (played from `moddiy.vercel.app`), two Haggle screenshots (loaded from the `haggle` repo on GitHub), and two diagrams drawn for this site (Haggle's deal flow and the Briefing Bot's weekday pipeline).
+Media in place so far, all in `public/media/`: the ModDIY launch video, two Haggle screenshots, and two diagrams drawn for this site (Haggle's deal flow and the Briefing Bot's weekday pipeline). Tapping a picture enlarges it.
 
 Anything unconfirmed is marked `// TODO: confirm with Arij` in the content file instead of being invented. See section 9 for the list.
 
@@ -201,9 +201,7 @@ Decided:
 
 Still open:
 
-- **Content TODOs** in `src/content/portfolio.ts`: the ModDIY tags, whether Haggle was submitted, the Claude Code workflows wording, links for the Briefing Bot and Lumara, any hackathon results besides ModDIY's 2nd place, and something personal for the cars entry.
-- **CV:** the PDF predates ModDIY and does not mention it.
+- **Content TODOs** in `src/content/portfolio.ts`: the ModDIY tags, whether Haggle was submitted, links for the Briefing Bot and Lumara, and any hackathon results besides ModDIY's 2nd place.
+- **CV:** the published PDF predates ModDIY. A newer CV exists but includes A-level grades, so it is not published yet.
 - **Videos** for Rescue Scout, Haggle and Tilt, if any exist.
-- **Linked media:** the ModDIY video and Haggle screenshots are loaded from other sites. Copying them into `public/media/` would stop them breaking if those move.
 - **Browser testing** beyond Chrome, Safari on iPhone first.
-- **Tap to enlarge** for pictures in the panel, if diagrams feel small on a phone.

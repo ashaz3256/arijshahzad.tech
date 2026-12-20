@@ -1,6 +1,8 @@
 .hud {
   position: fixed;
   inset: 0;
+  /* above the floating object labels, so they never cover a button */
+  z-index: 10;
   pointer-events: none;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
     max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));

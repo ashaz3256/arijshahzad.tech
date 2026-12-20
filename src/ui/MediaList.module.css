@@ -32,3 +32,37 @@
   font-size: 0.8rem;
   opacity: 0.75;
 }
+
+.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom:focus-visible {
+  outline: 3px solid #f2a65a;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  border: 0;
+  background: #0b0d15ee;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+  object-fit: contain;
+  border-radius: 10px;
+}

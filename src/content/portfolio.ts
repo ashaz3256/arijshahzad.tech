@@ -83,7 +83,7 @@ export const ENTRIES: Entry[] = [
       'Buy: a trust check on used-car listings.',
       'Fix: fault diagnosis and repair help.',
       'Mod: modification planning.',
-      'Built in a team of three. I did the pitch and the write-up.',
+      'Built in six hours by a team of three. I pitched it to the judges and wrote the submission.',
     ],
     tags: ['Anthropic API', 'Vercel AI SDK', 'Node.js'], // TODO: confirm with Arij (taken from the repo's package.json)
     links: [
@@ -92,10 +92,9 @@ export const ENTRIES: Entry[] = [
     ],
     media: [
       {
-        // served by the ModDIY site itself; the file is public/assets/moddiy-launch.mp4 in that repo
         kind: 'video',
-        src: 'https://moddiy.vercel.app/assets/moddiy-launch.mp4',
-        poster: 'https://moddiy.vercel.app/assets/moddiy-launch.jpg',
+        src: '/media/moddiy-launch.mp4',
+        poster: '/media/moddiy-launch.jpg',
         caption: 'ModDIY launch video.',
       },
     ],
@@ -115,13 +114,13 @@ export const ENTRIES: Entry[] = [
     media: [
       {
         kind: 'image',
-        src: 'https://raw.githubusercontent.com/ashaz3256/haggle/main/docs/screenshots/listing-brief.png',
+        src: '/media/haggle-listing-brief.png',
         alt: 'Haggle screenshot: the form where you brief your agent.',
         caption: 'Briefing your agent.',
       },
       {
         kind: 'image',
-        src: 'https://raw.githubusercontent.com/ashaz3256/haggle/main/docs/screenshots/deal-buyer-approved.png',
+        src: '/media/haggle-deal-buyer-approved.png',
         alt: 'Haggle screenshot: a deal the agents agreed, approved by the buyer.',
         caption: 'Deal agreed and approved by the buyer.',
       },
@@ -183,12 +182,12 @@ export const ENTRIES: Entry[] = [
     id: 'cars',
     room: 'workshop',
     title: 'Cars',
-    // TODO: confirm with Arij. Written from the two car projects on GitHub;
-    // add anything personal (what you drive, what you work on) here.
-    summary: 'Cars are the thread through two of my projects.',
+    subtitle: 'Interest',
+    summary: 'I love learning how cars work, on both the mechanical and the electrical side.',
     bullets: [
-      'ModDIY: an AI assistant for car owners, covering buying, fixing and modifying. 2nd place at the Accelerate ME Hackathon.',
-      'Lumara Auto: a car triage app. Drivers describe a symptom and get a severity rating, likely causes and safe checks they can do themselves.',
+      'I spend time with mechanics and auto electricians to learn from them.',
+      'I do a lot of modding, which is where the idea for ModDIY came from.',
+      'Lumara Auto: a car triage app I built. Drivers describe a symptom and get a severity rating, likely causes and safe checks they can do themselves.',
     ],
     tags: [],
     links: [
@@ -203,10 +202,13 @@ export const ENTRIES: Entry[] = [
     room: 'study',
     title: 'Claude Code agent workflows',
     subtitle: '2026',
-    // TODO: confirm with Arij (wording of this entry)
-    summary: 'Reusable delegation setup for Roblox game development.',
-    bullets: ['One model plans the work and others build it.'],
-    tags: ['Claude Code', 'Roblox'],
+    summary: 'A reusable delegation system for my Roblox games.',
+    bullets: [
+      'One model plans the work and others build it.',
+      'A scheduled task keeps development moving unattended.',
+      'Wrote custom Claude Skills for repeat jobs.',
+    ],
+    tags: ['Claude Code', 'Claude Skills', 'Roblox'],
     links: [],
   },
   {
@@ -259,7 +261,7 @@ export const ENTRIES: Entry[] = [
       'Clients include a UK handmade mattress brand, a luxury jewellery brand and a short-stay rental business.',
       'Built the Lumara Web Dev Academy course site, and mentor a work-experience student through it.',
     ],
-    tags: ['JavaScript', 'PHP', 'HTML/CSS', 'Vercel', 'Git'],
+    tags: ['JavaScript', 'PHP', 'HTML/CSS', 'Shopify', 'Vercel', 'Git'],
     links: [], // TODO: confirm with Arij (link)
   },
   {
@@ -269,7 +271,7 @@ export const ENTRIES: Entry[] = [
     subtitle: 'Customer Service Advisor, since Jul 2024',
     summary: 'Customer support, now on the Rescue Support team.',
     bullets: [
-      'General support from Jul 2024.',
+      'General support from Jul 2024, across Sky Glass, Stream, Broadband and Talk, part-time alongside study.',
       'Rescue Support from Aug 2026.',
       'Handles escalated cases where customers have called three or four times and their issue was not fixed at first contact.',
       'Investigates and resolves these cases, usually within the day and on average within two working days.',
