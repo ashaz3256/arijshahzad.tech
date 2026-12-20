@@ -16,6 +16,11 @@ export function Character() {
   const yaw = useRef(0)
   const targetYaw = useRef(0)
   const stride = useRef(0)
+  const swing = useRef(0)
+  const legL = useRef<Group>(null)
+  const legR = useRef<Group>(null)
+  const armL = useRef<Group>(null)
+  const armR = useRef<Group>(null)
   const idle = useRef(0)
 
   useFrame((_, rawDt) => {
@@ -67,6 +72,14 @@ export function Character() {
     const hop = moved && !REDUCED_MOTION ? Math.abs(Math.sin(stride.current)) * 0.08 : 0
     b.position.y += (hop - b.position.y) * Math.min(1, dt * 20)
 
+    // arms and legs swing in step while walking and come to rest when it stops
+    const want = moved && !REDUCED_MOTION ? Math.sin(stride.current) * 0.7 : 0
+    swing.current += (want - swing.current) * Math.min(1, dt * 18)
+    if (legL.current) legL.current.rotation.x = swing.current
+    if (legR.current) legR.current.rotation.x = -swing.current
+    if (armL.current) armL.current.rotation.x = -swing.current * 0.8
+    if (armR.current) armR.current.rotation.x = swing.current * 0.8
+
     // idle: breathe and glance from side to side
     idle.current = moved || REDUCED_MOTION ? 0 : idle.current + dt
     const settle = Math.min(1, idle.current) // ease in over the first second
@@ -80,14 +93,35 @@ export function Character() {
   return (
     <group ref={root} position={[tileX(start.x), 0, tileZ(start.z)]}>
       <group ref={body}>
-        <mesh position={[0, 0.16, 0]} castShadow>
-          <cylinderGeometry args={[0.17, 0.2, 0.32, 12]} />
-          <meshStandardMaterial color={c.legs} />
-        </mesh>
-        <mesh position={[0, 0.6, 0]} castShadow>
-          <capsuleGeometry args={[0.23, 0.3, 4, 12]} />
+        {/* legs and arms hang from the hip and the shoulder, so they can swing */}
+        {[-1, 1].map((side) => (
+          <group key={side} ref={side < 0 ? legL : legR} position={[side * 0.1, 0.36, 0]}>
+            <mesh position={[0, -0.17, 0]} castShadow>
+              <boxGeometry args={[0.15, 0.34, 0.17]} />
+              <meshStandardMaterial color={c.legs} />
+            </mesh>
+            <mesh position={[0, -0.33, 0.03]} castShadow>
+              <boxGeometry args={[0.16, 0.07, 0.24]} />
+              <meshStandardMaterial color={c.shoes} />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0, 0.62, 0]} castShadow>
+          <capsuleGeometry args={[0.21, 0.26, 4, 12]} />
           <meshStandardMaterial color={c.top} />
         </mesh>
+        {[-1, 1].map((side) => (
+          <group key={side} ref={side < 0 ? armL : armR} position={[side * 0.27, 0.84, 0]} rotation-z={side * 0.12}>
+            <mesh position={[0, -0.17, 0]} castShadow>
+              <capsuleGeometry args={[0.065, 0.24, 4, 8]} />
+              <meshStandardMaterial color={c.top} />
+            </mesh>
+            <mesh position={[0, -0.36, 0]} castShadow>
+              <sphereGeometry args={[0.07, 10, 8]} />
+              <meshStandardMaterial color={c.skin} />
+            </mesh>
+          </group>
+        ))}
         <mesh position={[0, 1.14, 0]} castShadow>
           <sphereGeometry args={[0.24, 16, 12]} />
           <meshStandardMaterial color={c.skin} />

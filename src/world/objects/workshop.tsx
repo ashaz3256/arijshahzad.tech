@@ -1,5 +1,10 @@
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import type { Group } from 'three'
+import { REDUCED_MOTION } from '../input.ts'
 import { theme } from '../theme.ts'
-import { DARK, METAL, Parts, WHITE, WOOD, WOOD_DARK, type Part } from './Parts.tsx'
+import { flicker } from './flicker.ts'
+import { DARK, METAL, Parts, WHITE, WOOD, WOOD_DARK, type Animate, type Part } from './Parts.tsx'
 
 const A = theme.furniture.workshop
 const SIDE: [number, number, number] = [Math.PI / 2, 0, 0] // wheel lying on its axle
@@ -19,13 +24,23 @@ const RC_CYL: Part[] = [
 ]
 const RC_GLOW: Part[] = [{ p: [0.252, 0.24, 0], s: [0.005, 0.05, 0.05], c: '#56c1c9' }]
 
-export const RcCar = () => (
-  <>
-    <Parts items={RC_BOX} />
-    <Parts items={RC_CYL} shape="cyl" />
-    <Parts items={RC_GLOW} glow />
-  </>
-)
+// It creeps forward, stops to look, and backs up, like it does when it searches.
+export function RcCar() {
+  const car = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    if (!car.current || REDUCED_MOTION) return
+    const t = clock.elapsedTime
+    car.current.position.x = Math.sin(t * 0.9) * 0.1
+    car.current.rotation.y = Math.sin(t * 0.45) * 0.18
+  })
+  return (
+    <group ref={car}>
+      <Parts items={RC_BOX} />
+      <Parts items={RC_CYL} shape="cyl" />
+      <Parts items={RC_GLOW} glow />
+    </group>
+  )
+}
 
 // ModDIY: a car up on a ramp
 const RAMP_BOX: Part[] = [
@@ -47,10 +62,19 @@ const RAMP_CYL: Part[] = [
   { p: [-0.58, 0.7, -0.42], s: [0.34, 0.14, 0.34], r: SIDE, c: DARK },
 ]
 
+// the lift raises and lowers the car slowly; the four posts stay put
+const lift = (t: number) => 0.06 + Math.sin(t * 0.5) * 0.06
+const liftBox: Animate = (t, i, o) => {
+  if (i >= 4) o.position.y += lift(t)
+}
+const liftCyl: Animate = (t, _i, o) => {
+  o.position.y += lift(t)
+}
+
 export const CarRamp = () => (
   <>
-    <Parts items={RAMP_BOX} />
-    <Parts items={RAMP_CYL} shape="cyl" />
+    <Parts items={RAMP_BOX} animate={liftBox} />
+    <Parts items={RAMP_CYL} shape="cyl" animate={liftCyl} />
   </>
 )
 
@@ -74,10 +98,21 @@ const ROBOT_GLOW: Part[] = [
   { p: [0.357, 0.94, 0], s: [0.005, 0.04, 0.12], c: A },
 ]
 
+// The two take turns to talk: the speaker's face light flickers and its head nods.
+const speaker = (t: number) => Math.floor(t / 2.2) % 2
+const talkGlow: Animate = (t, i, o, it) => {
+  if (speaker(t) === i) o.scale.y = it.s[1] * (0.4 + flicker(t, i, 9) * 1.2)
+}
+const talkHeads: Animate = (t, i, o) => {
+  // pieces 5 to 7 are the left robot, 8 to 10 the right; the head and aerial nod
+  const who = i === 6 || i === 7 ? 0 : i === 9 || i === 10 ? 1 : -1
+  if (who === speaker(t)) o.position.y += Math.abs(Math.sin(t * 7)) * 0.02
+}
+
 export const RobotsTable = () => (
   <>
-    <Parts items={ROBOT_BOX} />
-    <Parts items={ROBOT_GLOW} glow />
+    <Parts items={ROBOT_BOX} animate={talkHeads} />
+    <Parts items={ROBOT_GLOW} glow animate={talkGlow} />
   </>
 )
 
@@ -121,10 +156,17 @@ const FRAME_GLOW: Part[] = [
   { p: [0, 0.4, 0.36], s: [0.4, 0.03, 0.005], c: '#8bd17c' },
 ]
 
+// the status lights change length as it works
+const lights: Animate = (t, i, o, it) => {
+  const w = it.s[0] * (0.35 + 0.65 * flicker(t, i, 1.5 + (i % 3)))
+  o.scale.x = w
+  o.position.x = it.p[0] - it.s[0] / 2 + w / 2
+}
+
 export const Mainframe = () => (
   <>
     <Parts items={FRAME_BOX} />
-    <Parts items={FRAME_GLOW} glow />
+    <Parts items={FRAME_GLOW} glow animate={lights} />
   </>
 )
 

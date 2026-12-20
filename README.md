@@ -92,3 +92,7 @@ Pushing to `main` deploys to production on Vercel. Pushing any other branch buil
 ## Background
 
 [`PORTFOLIO_3D_PLAN.md`](PORTFOLIO_3D_PLAN.md) started as the build plan and is kept up to date as a record of what was built, the decisions made, and what is still open.
+
+## Object pictures
+
+The Quick view shows a small picture of each object from the house. They are in `public/objects/`, one per entry. After changing a model, retake them with `npm run shots` (needs Google Chrome). `tools/shot.html` draws one object; `scripts/shots.ts` opens it once per object and saves what it sends back.

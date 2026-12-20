@@ -62,7 +62,11 @@ The "Dusk" look: dark navy background, muted floors in a different colour per ro
 
 ### Look of the pages and controls
 
-The controls, labels and panels are styled as blocks: square corners, a dark edge and a hard drop shadow that flattens when pressed, so they match the objects in the house. Each room has one colour (its furniture colour), which marks that room's button, the edge of its panels and its headings. The Quick view is set like a document: a serif for reading, plain underlined links, thin rules, no cards. Headings and buttons use Bricolage Grotesque, bundled with the site. The first version used rounded cards and orange pill buttons everywhere and was replaced because it looked like every AI-built site.
+The controls, labels and panels are styled as blocks: square corners, a dark edge and a hard drop shadow that flattens when pressed, so they match the objects in the house. Each room has one colour (its furniture colour), which marks that room's button, the edge of its panels and its headings. The Quick view is set like a printed document: warm paper, dark ink, a serif for reading, plain underlined links, thin rules, no cards. Its menu is a plan of the house drawn from `layout.ts` (a room jumps to its section, an object to its entry), and each entry shows a picture of its object from the house. Those pictures are in `public/objects/` and are retaken with `npm run shots` after a model changes. Headings and buttons use Bricolage Grotesque, bundled with the site. The first version used rounded cards and orange pill buttons everywhere and was replaced because it looked like every AI-built site.
+
+### Movement in the house
+
+Objects move a little so the house does not look frozen: the RC car creeps and turns, the car lift rises and falls, the two robots take turns to talk, the mainframe lights and the screens in the study change, and the character's arms and legs swing as it walks. A model moves by passing an `animate` function to `Parts`. All of it is skipped for visitors who ask for less motion.
 
 ### Interaction
 

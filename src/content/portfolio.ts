@@ -180,8 +180,12 @@ export const ENTRIES: Entry[] = [
       },
     ],
     tags: ['Next.js', 'TypeScript', 'PayPal Orders API', 'Prisma', 'AI agents'],
-    links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/haggle' }],
+    links: [
+      { label: 'Devpost', href: 'https://devpost.com/software/haggle-ai-agents-negotiate-you-approve-paypal-settles' },
+      { label: 'GitHub', href: 'https://github.com/ashaz3256/haggle' },
+    ],
     media: [
+      { kind: 'youtube', id: 'z1aH3oEOnHM', title: 'Haggle demo video', caption: 'The demo we submitted.' },
       {
         kind: 'image',
         src: '/media/haggle-listing-brief.png',
@@ -258,6 +262,27 @@ export const ENTRIES: Entry[] = [
       { label: 'Devpost', href: 'https://devpost.com/software/rescue-scout' },
       { label: 'GitHub', href: 'https://github.com/ashaz3256/Rescue-bot' },
     ],
+    media: [
+      { kind: 'youtube', id: 'nEB8PAOwE6M', title: 'Rescue Scout demo video', caption: 'The demo we submitted.' },
+      {
+        kind: 'image',
+        src: '/media/rescue-scout-hallway.jpg',
+        alt: 'The RC car on a carpet with wires showing, next to its camera view of a toy fox down a hallway, and its log reading: target 140 cm ahead, creep forward.',
+        caption: 'Run 2: the car, and what its camera saw when it found the target in the hallway.',
+      },
+      {
+        kind: 'image',
+        src: '/media/rescue-scout-run1.jpg',
+        alt: 'A toy fox beside a tape measure, the car\'s camera view, and its log ending: target 41 cm, found, stop.',
+        caption: 'Run 1: found at 41 cm in 9 decisions, checked with a tape measure.',
+      },
+      {
+        kind: 'image',
+        src: '/media/rescue-scout-system.jpg',
+        alt: 'Diagram: the toy RC car sends live video to a laptop, which sends frames to two Nemotron models and gets back what to do.',
+        caption: 'How the parts connect.',
+      },
+    ],
   },
   {
     id: 'tilt',
@@ -307,6 +332,7 @@ export const ENTRIES: Entry[] = [
     ],
     tags: ['Python', 'Data science', 'Bayesian modelling'],
     links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/Oxhack-Submission-Poker-face-coach' }],
+    media: [{ kind: 'youtube', id: 'GdtUvbLRCNg', title: 'Tilt demo video', caption: 'Our OxHack submission video.' }],
   },
   {
     id: 'ibm-z',

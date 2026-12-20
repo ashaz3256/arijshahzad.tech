@@ -1,13 +1,14 @@
-/* The one-page view, set like a document: a serif for reading, plain links,
-   thin rules. No cards or pills. */
+/* The one-page view, set like a printed document: warm paper, dark ink, a
+   serif for reading, plain links, thin rules. No cards or pills. The room
+   colours and the object pictures come from the house. */
 
 /* The page scrolls inside this box, because the 3D view locks body scrolling. */
 .page {
   position: fixed;
   inset: 0;
   overflow-y: auto;
-  background: #1d2233;
-  color: #f1ece2;
+  background: #f5f0e6;
+  color: #1b1e2b;
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   font-size: 1.06rem;
   line-height: 1.6;
@@ -32,7 +33,7 @@
 }
 
 .page a:focus-visible {
-  outline: 3px solid #f1ece2;
+  outline: 3px solid #1b1e2b;
   outline-offset: 3px;
 }
 
@@ -98,7 +99,7 @@
   margin: 2rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #f1ece240;
+  border-top: 1px solid #1b1e2b40;
 }
 
 .page .glance a {
@@ -107,7 +108,7 @@
   gap: 0.9rem;
   align-items: baseline;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #f1ece240;
+  border-bottom: 1px solid #1b1e2b40;
   text-decoration: none;
 }
 
@@ -127,12 +128,13 @@
 
 .section {
   margin-top: 3.6rem;
+  scroll-margin-top: 0.8rem;
 }
 
 .section h2 {
   margin: 0;
   padding-bottom: 0.35rem;
-  border-bottom: 3px solid var(--room, #f2a65a);
+  border-bottom: 6px solid var(--room, #f2a65a);
   font-size: 1.6rem;
   font-weight: 800;
 }
@@ -143,7 +145,27 @@
 }
 
 .entry + .entry {
-  border-top: 1px solid #f1ece230;
+  border-top: 1px solid #1b1e2b30;
+}
+
+.object {
+  float: right;
+  width: 112px;
+  height: 112px;
+  margin: -0.6rem -0.3rem 0.3rem 0.8rem;
+}
+
+@media (max-width: 480px) {
+  .object {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+/* pictures and video sit below the object picture, not beside it */
+.entry > div,
+.more {
+  clear: both;
 }
 
 .entry h3 {
@@ -157,7 +179,7 @@
   font-family: var(--display, system-ui, sans-serif);
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--room, #f2a65a);
+  opacity: 0.7;
 }
 
 .summary {
@@ -192,7 +214,6 @@
 
 .links a::after {
   content: ' \2197';
-  color: var(--room, #f2a65a);
 }
 
 .more {
@@ -208,7 +229,7 @@
 }
 
 .more summary:focus-visible {
-  outline: 3px solid #f1ece2;
+  outline: 3px solid #1b1e2b;
   outline-offset: 2px;
 }
 
@@ -229,4 +250,22 @@
 
 .more li + li {
   margin-top: 0.25rem;
+}
+
+/* On paper: no scrolling box, no menu, white background. */
+@media print {
+  .page {
+    position: static;
+    overflow: visible;
+    background: #fff;
+  }
+
+  .house,
+  .page nav {
+    display: none !important;
+  }
+
+  .entry {
+    break-inside: avoid;
+  }
 }

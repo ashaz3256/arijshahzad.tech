@@ -1,5 +1,6 @@
 import { theme } from '../theme.ts'
-import { DARK, Parts, WHITE, WOOD, WOOD_DARK, type Part } from './Parts.tsx'
+import { flicker } from './flicker.ts'
+import { DARK, Parts, WHITE, WOOD, WOOD_DARK, type Animate, type Part } from './Parts.tsx'
 
 const A = theme.furniture.study
 
@@ -23,10 +24,23 @@ const DESK_GLOW: Part[] = [
   { p: [0.6, 0.95, 0.102], s: [0.04, 0.04, 0.005], c: A },
 ]
 
+// the lines of code type themselves out, one after another, then start again
+const typing: Animate = (t, i, o, it) => {
+  if (i === 0) return
+  if (i === 6) {
+    o.scale.y = flicker(t, 3, 4) > 0.4 ? it.s[1] : 0.0001 // drive light
+    return
+  }
+  const done = Math.min(1, Math.max(0, (t % 7) * 1.1 - (i - 1)))
+  const w = Math.max(0.0001, it.s[0] * done)
+  o.scale.x = w
+  o.position.x = it.p[0] - it.s[0] / 2 + w / 2
+}
+
 export const DeskPc = () => (
   <>
     <Parts items={DESK_BOX} />
-    <Parts items={DESK_GLOW} glow />
+    <Parts items={DESK_GLOW} glow animate={typing} />
   </>
 )
 
@@ -45,10 +59,18 @@ const SCREEN_GLOW: Part[] = [
   })),
 ]
 
+// the bars rise and fall slowly
+const bars: Animate = (t, i, o, it) => {
+  if (i === 0) return
+  const h = it.s[1] * (0.8 + 0.2 * Math.sin(t * 1.3 + i * 1.7))
+  o.scale.y = h
+  o.position.y = 0.75 + h / 2
+}
+
 export const WallScreen = () => (
   <>
     <Parts items={SCREEN_BOX} />
-    <Parts items={SCREEN_GLOW} glow />
+    <Parts items={SCREEN_GLOW} glow animate={bars} />
   </>
 )
 
@@ -84,9 +106,17 @@ const TRADE_GLOW: Part[] = [
   ),
 ]
 
+// the newest candle on each screen ticks up and down, like a live price
+const ticking: Animate = (t, i, o, it) => {
+  if (i < 2 || (i - 2) % CANDLES.length !== CANDLES.length - 1) return
+  const h = it.s[1] * (0.5 + flicker(t, i, 2.5))
+  o.scale.y = h
+  o.position.y = it.p[1] - it.s[1] / 2 + h / 2
+}
+
 export const TradingDesk = () => (
   <>
     <Parts items={TRADE_BOX} />
-    <Parts items={TRADE_GLOW} glow />
+    <Parts items={TRADE_GLOW} glow animate={ticking} />
   </>
 )

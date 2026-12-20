@@ -42,3 +42,17 @@ button {
 canvas {
   touch-action: none;
 }
+
+/* The screen layout locks scrolling; paper must not. */
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+  }
+
+  body {
+    overflow: visible;
+    background: #fff;
+  }
+}

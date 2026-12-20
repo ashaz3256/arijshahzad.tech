@@ -1,0 +1,57 @@
+.plan {
+  margin-top: 2.2rem;
+}
+
+.plan svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+nav.plan a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.plan a:hover > rect:first-of-type {
+  filter: brightness(1.08);
+}
+
+.plan a:focus-visible {
+  outline: 3px solid #1b1e2b;
+  outline-offset: -3px;
+}
+
+.room,
+.what {
+  font-family: var(--display, system-ui, sans-serif);
+  text-anchor: middle;
+  fill: #1b1e2b;
+  pointer-events: none;
+}
+
+.room {
+  font-size: 0.82px;
+  font-weight: 800;
+}
+
+.what {
+  font-size: 0.44px;
+  font-weight: 600;
+}
+
+.wall {
+  stroke: #1b1e2b;
+  stroke-width: 0.2;
+  stroke-linecap: square;
+}
+
+.object {
+  fill: #1b1e2b;
+}
+
+.plan a:hover > .object {
+  fill: #fff;
+  stroke: #1b1e2b;
+  stroke-width: 0.1;
+}

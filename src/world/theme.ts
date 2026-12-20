@@ -24,5 +24,5 @@ export const theme = {
   } as Record<RoomId, string>,
   plain: '#6b7391', // furniture that is not clickable
   outline: '#ffffff',
-  character: { top: '#f6d365', legs: '#1d2233', skin: '#c98f6b', hair: '#17141a' },
+  character: { top: '#f6d365', legs: '#1d2233', shoes: '#eef1f8', skin: '#c98f6b', hair: '#17141a' },
 }
