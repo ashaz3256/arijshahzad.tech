@@ -85,8 +85,20 @@ export const ENTRIES: Entry[] = [
       'Mod: modification planning.',
       'Built in a team of three. I did the pitch and the write-up.',
     ],
-    tags: [], // TODO: confirm with Arij (stack)
-    links: [], // TODO: confirm with Arij (link)
+    tags: ['Anthropic API', 'Vercel AI SDK', 'Node.js'], // TODO: confirm with Arij (taken from the repo's package.json)
+    links: [
+      { label: 'Live site', href: 'https://moddiy.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/ashaz3256/ModDIY' },
+    ],
+    media: [
+      {
+        // served by the ModDIY site itself; the file is public/assets/moddiy-launch.mp4 in that repo
+        kind: 'video',
+        src: 'https://moddiy.vercel.app/assets/moddiy-launch.mp4',
+        poster: 'https://moddiy.vercel.app/assets/moddiy-launch.jpg',
+        caption: 'ModDIY launch video.',
+      },
+    ],
   },
   {
     id: 'haggle',
@@ -98,9 +110,21 @@ export const ENTRIES: Entry[] = [
       'Each person sets limits, and their agent negotiates inside them.',
       'Both people approve the deal before PayPal settles it.',
     ],
-    tags: ['AI agents', 'PayPal'],
-    links: [], // TODO: confirm with Arij (link)
+    tags: ['Next.js', 'TypeScript', 'PayPal Orders API', 'Prisma', 'AI agents'],
+    links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/haggle' }],
     media: [
+      {
+        kind: 'image',
+        src: 'https://raw.githubusercontent.com/ashaz3256/haggle/main/docs/screenshots/listing-brief.png',
+        alt: 'Haggle screenshot: the form where you brief your agent.',
+        caption: 'Briefing your agent.',
+      },
+      {
+        kind: 'image',
+        src: 'https://raw.githubusercontent.com/ashaz3256/haggle/main/docs/screenshots/deal-buyer-approved.png',
+        alt: 'Haggle screenshot: a deal the agents agreed, approved by the buyer.',
+        caption: 'Deal agreed and approved by the buyer.',
+      },
       {
         kind: 'image',
         src: '/media/haggle-flow.svg',
@@ -121,7 +145,10 @@ export const ENTRIES: Entry[] = [
       'Built in a team of four.',
     ],
     tags: ['Python', 'Flask', 'OpenCV', 'ESP32'],
-    links: [{ label: 'Devpost', href: 'https://devpost.com/software/rescue-scout' }],
+    links: [
+      { label: 'Devpost', href: 'https://devpost.com/software/rescue-scout' },
+      { label: 'GitHub', href: 'https://github.com/ashaz3256/Rescue-bot' },
+    ],
   },
   {
     id: 'tilt',
@@ -134,7 +161,7 @@ export const ENTRIES: Entry[] = [
       'That included a Bayesian model for each player.',
     ],
     tags: ['Data science', 'Bayesian modelling'],
-    links: [], // TODO: confirm with Arij (link)
+    links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/Oxhack-Submission-Poker-face-coach' }],
   },
 
   // Study: AI and automation
