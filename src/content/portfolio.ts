@@ -445,25 +445,47 @@ export const ENTRIES: Entry[] = [
     links: [],
   },
   {
-    id: 'briefing-bot',
+    id: 'trading-tools',
     room: 'study',
-    title: 'Pre-market Briefing Bot',
-    subtitle: '2026',
-    summary: 'Python bot that posts a market briefing to Telegram every weekday, with no manual steps.',
+    title: 'Trading journal and briefing bot',
+    subtitle: '2025 to 2026',
+    summary: 'Two tools I built for my own trading: a web app that tracks every trade, and a bot that briefs me before the market opens.',
+    // Journal details are from the README of Arij's trading-journal repo
     bullets: [
-      'Pulls market data and summarises it with the Anthropic API.',
-      'Posts the summary to Telegram.',
-      'Runs on a GitHub Actions schedule.',
-      'I built it for my own trading. See Trading and markets.',
+      'The journal logs my trades and shows profit and loss, win rate and profit factor.',
+      'It imports my full trade history from MetaTrader, so I don\'t type trades in by hand.',
+      'The bot posts a market briefing to Telegram every weekday, summarised by the Anthropic API.',
+      'Both run with no manual steps: the journal is live on Vercel and the bot runs on a GitHub Actions schedule.',
     ],
-    tags: ['Python', 'Anthropic API', 'Telegram', 'GitHub Actions'],
-    links: [], // TODO: confirm with Arij (link)
+    sections: [
+      {
+        heading: 'The trading journal',
+        points: [
+          'A full-stack Next.js and TypeScript app with a PostgreSQL database through Prisma.',
+          'Each trade keeps its entry and exit, stop loss, take profit, fees and notes.',
+          'Journal entries are tagged by mood and market conditions, with the lesson learned, and link to the trades they are about.',
+          'TradingView charts are built in. One click captures a screenshot of the chart and attaches it to a trade or an entry.',
+          'Imports MetaTrader 4 and 5 statements, as HTML or CSV.',
+          'Accounts with sign-up, login and password reset. Passwords are hashed with bcrypt.',
+        ],
+      },
+      {
+        heading: 'The briefing bot',
+        points: [
+          'A Python script that pulls market data each weekday morning.',
+          'The Anthropic API turns it into a short briefing, which the bot posts to Telegram.',
+          'A GitHub Actions schedule starts it, so it runs whether or not my laptop is on.',
+        ],
+      },
+    ],
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Python', 'Anthropic API', 'Telegram', 'GitHub Actions'],
+    links: [{ label: 'Live journal (sign-up needed)', href: 'https://trading-journal-one-xi.vercel.app' }],
     media: [
       {
         kind: 'image',
         src: '/media/briefing-bot-flow.svg',
         alt: 'Diagram: a GitHub Actions schedule starts the bot every weekday. It pulls market data, the Anthropic API summarises it, and the summary is posted to Telegram.',
-        caption: 'What runs every weekday.',
+        caption: 'What the briefing bot does every weekday.',
       },
     ],
   },
@@ -492,9 +514,7 @@ export const ENTRIES: Entry[] = [
         heading: 'Tools I built for it',
         points: [
           'A suite of Pine Script indicators for market structure and key levels.',
-          'The Pre-market Briefing Bot.',
-          // TODO: confirm with Arij. Taken from the README of the private trading-journal repo.
-          'A trading journal web app: it logs trades and journal entries, and shows profit and loss, win rate and profit factor.',
+          'A trading journal web app and a pre-market briefing bot. See Trading journal and briefing bot.',
         ],
       },
     ],
@@ -595,8 +615,8 @@ export const ENTRIES: Entry[] = [
       {
         heading: 'Languages',
         points: [
-          'Python: Rescue Scout, Tilt, the debt early-warning model, the Briefing Bot.',
-          'JavaScript and TypeScript: Haggle, Lumara Auto, client sites.',
+          'Python: Rescue Scout, Tilt, the debt early-warning model, the briefing bot.',
+          'JavaScript and TypeScript: Haggle, Lumara Auto, the trading journal, client sites.',
           'PHP, HTML and CSS: client sites at Lumara.',
           'Pine Script: trading indicators.',
         ],
@@ -604,7 +624,7 @@ export const ENTRIES: Entry[] = [
       {
         heading: 'AI',
         points: [
-          'Anthropic API: ModDIY, the Briefing Bot.',
+          'Anthropic API: ModDIY, the briefing bot.',
           'Claude Code: agents, Skills and scheduled tasks.',
           'Prompt design and vision models: Rescue Scout.',
           'AI agents with guardrails: Haggle.',
@@ -621,7 +641,7 @@ export const ENTRIES: Entry[] = [
       },
       {
         heading: 'Tools',
-        points: ['Git, GitHub Actions, Vercel, Flask, Next.js, Shopify, TradingView.'],
+        points: ['Git, GitHub Actions, Vercel, Flask, Next.js, Prisma, PostgreSQL, Shopify, TradingView.'],
       },
     ],
     tags: [
