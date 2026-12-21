@@ -221,7 +221,7 @@ export const ENTRIES: Entry[] = [
     ],
     sections: [
       {
-        text: 'We found the hackathon late, so the hardware, firmware, AI pipeline and live testing all came together in under 10 days.',
+        text: 'Five of us built it. We found the hackathon late, so the hardware, firmware, AI pipeline and live testing all came together in under 10 days.',
       },
       {
         heading: 'How it works',
@@ -332,7 +332,15 @@ export const ENTRIES: Entry[] = [
     ],
     tags: ['Python', 'Data science', 'Bayesian modelling'],
     links: [{ label: 'GitHub', href: 'https://github.com/ashaz3256/Oxhack-Submission-Poker-face-coach' }],
-    media: [{ kind: 'youtube', id: 'GdtUvbLRCNg', title: 'Tilt demo video', caption: 'Our OxHack submission video.' }],
+    media: [
+      { kind: 'youtube', id: 'GdtUvbLRCNg', title: 'Tilt demo video', caption: 'Our OxHack submission video.' },
+      {
+        kind: 'image',
+        src: '/media/tilt-oxhack.jpg',
+        alt: 'Two of us standing either side of the OxHack 26 sponsors banner.',
+        caption: 'My teammate and me at OxHack 26.',
+      },
+    ],
   },
   {
     id: 'ibm-z',
@@ -444,9 +452,12 @@ export const ENTRIES: Entry[] = [
     id: 'trading',
     room: 'study',
     title: 'Trading and markets',
-    subtitle: 'Independent trader, NQ futures, 2025 to present',
-    summary: 'I trade NQ (Nasdaq-100) futures on funded prop-firm accounts using a rules-based approach.',
+    // FTMO and Topstep details are as Arij lists them on LinkedIn
+    subtitle: 'Funded trader with FTMO and Topstep, 2025 to present',
+    summary: 'I trade on funded prop-firm accounts with FTMO and Topstep, using a rules-based approach.',
     bullets: [
+      'Topstep, since May 2025: NQ (Nasdaq-100) futures on funded accounts.',
+      'FTMO, since September 2025: passed the 100k challenge. I trade equity indices and major currency pairs on a funded account.',
       'Trade within strict daily and total drawdown limits.',
       'Follow macro drivers: central bank decisions, CPI and NFP releases, and how they move interest rates, bond yields, currencies, crude oil and equity indices.',
     ],

@@ -24,5 +24,6 @@ export const theme = {
   } as Record<RoomId, string>,
   plain: '#6b7391', // furniture that is not clickable
   outline: '#ffffff',
-  character: { top: '#f6d365', legs: '#1d2233', shoes: '#eef1f8', skin: '#c98f6b', hair: '#17141a' },
+  // black jacket, dark trousers and a beard, as in Arij's own photos
+  character: { top: '#2a2d38', legs: '#14161c', shoes: '#0c0d11', skin: '#c98f6b', hair: '#17141a' },
 }

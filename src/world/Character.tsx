@@ -130,12 +130,17 @@ export function Character() {
           <sphereGeometry args={[0.25, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
           <meshStandardMaterial color={c.hair} />
         </mesh>
+        {/* beard */}
+        <mesh position={[0, 1.0, 0.07]} scale={[1, 0.5, 1]}>
+          <sphereGeometry args={[0.2, 14, 10]} />
+          <meshStandardMaterial color={c.hair} />
+        </mesh>
         {/* eyes, so the facing direction reads from above */}
-        <mesh position={[-0.08, 1.12, 0.235]}>
+        <mesh position={[-0.08, 1.15, 0.23]}>
           <boxGeometry args={[0.05, 0.06, 0.02]} />
           <meshStandardMaterial color="#1c1a18" />
         </mesh>
-        <mesh position={[0.08, 1.12, 0.235]}>
+        <mesh position={[0.08, 1.15, 0.23]}>
           <boxGeometry args={[0.05, 0.06, 0.02]} />
           <meshStandardMaterial color="#1c1a18" />
         </mesh>
