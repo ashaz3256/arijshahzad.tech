@@ -214,9 +214,10 @@ Decided:
 - **Trading and cars:** both have their own objects.
 - **Sky wording:** matches the CV.
 
+Also decided (Dec 2026): foundation-year results are left off; the trading journal and briefing bot share one entry with no repo links; hackathon results beyond ModDIY's 2nd place are left as they are.
+
 Still open:
 
-- **Content TODOs** in `src/content/portfolio.ts`: the `lookingFor` line (roles wanted and availability), specifics for the Claude Code workflows entry, the trading journal bullet, a link for the Briefing Bot, and any hackathon results besides ModDIY's 2nd place.
-- **CV:** the published PDF predates ModDIY. A newer CV exists but includes A-level grades, so it is not published yet.
-- **Videos** for Rescue Scout, Haggle and Tilt, if any exist.
+- **Claude Code workflows:** what the scheduled task does and what it has finished unattended.
 - **Browser testing** beyond Chrome, Safari on iPhone first.
+- **Speed on a real phone:** load time and frame rate have only been measured in the lab and on a desktop.
