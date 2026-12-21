@@ -9,7 +9,8 @@ export type RoomId = 'hallway' | 'workshop' | 'study' | 'office' | 'living'
  * '/media/name.ext'.
  */
 export type Media =
-  | { kind: 'image'; src: string; alt: string; caption?: string }
+  /** whole: show the full picture at its own shape instead of the cropped 16:10 frame. */
+  | { kind: 'image'; src: string; alt: string; caption?: string; whole?: boolean }
   | { kind: 'video'; src: string; poster?: string; caption?: string }
   | { kind: 'youtube'; id: string; title: string; caption?: string }
 
@@ -53,7 +54,6 @@ export const HIGHLIGHTS: { value: string; label: string; entry: string }[] = [
   { value: '4 s to 1 s', label: 'per decision on a search robot whose navigation I led', entry: 'rescue-scout' },
   { value: 'Team lead', label: 'of four at the IBM Z Datathon', entry: 'ibm-z' },
   { value: 'Co-founder', label: 'of Lumara, a software agency with live client sites', entry: 'lumara' },
-  { value: '74%', label: 'Foundation Year average, a First-class equivalent', entry: 'education' },
 ]
 
 /** Headings used by the Quick view page, in the order they appear. */
@@ -81,7 +81,7 @@ export const ENTRIES: Entry[] = [
       'I did five hackathons between October and December 2026. We came 2nd at Accelerate ME with ModDIY.',
       'I co-founded Lumara, a software agency. We build websites for clients and put them live.',
       'I\'ve worked at Sky since July 2024, now on the team that takes the escalated technical cases.',
-      'I\'m in first year at Manchester, after a foundation year where I averaged 74%.',
+      'I\'m in my first year of Computer Science and Mathematics at Manchester.',
     ],
     sections: [
       {
@@ -339,6 +339,7 @@ export const ENTRIES: Entry[] = [
         src: '/media/tilt-oxhack.jpg',
         alt: 'Two of us standing either side of the OxHack 26 sponsors banner.',
         caption: 'My teammate and me at OxHack 26.',
+        whole: true,
       },
     ],
   },
@@ -542,7 +543,6 @@ export const ENTRIES: Entry[] = [
     summary: 'University of Manchester, and A-levels at Dixons Sixth Form.',
     bullets: [
       'University of Manchester, 2025 to 2029 (expected): BSc Computer Science and Mathematics with Integrated Foundation Year.',
-      'Foundation Year, 2025 to 2026: 74% overall average, a First-class equivalent, with a 91% coursework average.',
       'First-year modules: Probability, Mathematical Foundations and Analysis, Introduction to Programming, and the First Year Team Project.',
       'Dixons Sixth Form, 2020 to 2022: A-levels in Mathematics, Chemistry and Physics.',
     ],

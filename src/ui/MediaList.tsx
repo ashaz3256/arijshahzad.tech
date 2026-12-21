@@ -28,7 +28,7 @@ export function MediaList({ media }: { media?: Media[] }) {
         <figure key={m.kind === 'youtube' ? m.id : m.src} className={styles.item}>
           {m.kind === 'image' && (
             <button type="button" className={styles.zoom} onClick={() => setBig(m)} aria-label={`Enlarge: ${m.alt}`}>
-              <img src={m.src} alt={m.alt} loading="lazy" />
+              <img src={m.src} alt={m.alt} loading="lazy" className={m.whole ? styles.whole : undefined} />
             </button>
           )}
           {m.kind === 'video' && (
