@@ -414,15 +414,34 @@ export const ENTRIES: Entry[] = [
     room: 'study',
     title: 'Claude Code agent workflows',
     subtitle: '2026',
-    summary: 'A reusable delegation system for my Roblox games.',
-    // TODO: confirm with Arij. A hiring team would want specifics here: which
-    // games, what the Skills do, and what the system has shipped unattended.
+    summary: 'The setup I use to build my Roblox games, Blight Depths and a Mafia game, with Claude Code.',
+    // Taken from Arij's own Skill files (roblox-ui, delegate-to-helper-models,
+    // tiktok-roblox-promo-clip).
     bullets: [
-      'One model plans the work and others build it.',
-      'A scheduled task keeps development moving unattended.',
-      'Wrote custom Claude Skills for repeat jobs.',
+      'Claude writes and fixes the code. Planning, diff reviews, log summaries and boilerplate go to free models through a router command that falls back automatically when one is down.',
+      'A scheduled task keeps development moving when I\'m not at the keyboard.',
+      'I wrote custom Claude Skills for the jobs I repeat, so each one is done the same way every time.',
     ],
-    tags: ['Claude Code', 'Claude Skills', 'Roblox'],
+    sections: [
+      {
+        heading: 'Splitting the work between models',
+        points: [
+          'Claude handles code, hard bugs and architecture. Cheaper models get everything else, which saves Claude usage.',
+          'Each job has its own route: a plan comes back as files to change, steps and risks in under 200 words, and a review lists only bugs and edge cases.',
+          'The helper models only see the files or diff they need, never the whole repo. Their answers are treated as suggestions and checked before anything is acted on.',
+          'Client code, .env files and keys never go to outside models. Those jobs run on a local model through Ollama, or Claude does them itself.',
+        ],
+      },
+      {
+        heading: 'The Skills',
+        points: [
+          'Roblox UI: rules for HUDs, menus, shops and popups that work on a phone first, since most Roblox players are on mobile. It comes with a shared theme module, so no colour or size is hard-coded, and a checklist run before anything ships.',
+          'Promo clips: turns my gameplay footage into vertical 12 to 20 second clips for TikTok, Shorts and Reels, with the hook in the first seconds. It writes the caption and only says "play now" if the game is out.',
+          'Helper models: the delegation rules above, packaged so every session follows them.',
+        ],
+      },
+    ],
+    tags: ['Claude Code', 'Claude Skills', 'Roblox', 'Luau', 'Ollama'],
     links: [],
   },
   {
@@ -542,7 +561,7 @@ export const ENTRIES: Entry[] = [
     title: 'Education',
     summary: 'University of Manchester, and A-levels at Dixons Sixth Form.',
     bullets: [
-      'University of Manchester, 2025 to 2029 (expected): BSc Computer Science and Mathematics with Integrated Foundation Year.',
+      'University of Manchester, 2025 to 2029 (expected): BSc Computer Science and Mathematics.',
       'First-year modules: Probability, Mathematical Foundations and Analysis, Introduction to Programming, and the First Year Team Project.',
       'Dixons Sixth Form, 2020 to 2022: A-levels in Mathematics, Chemistry and Physics.',
     ],
